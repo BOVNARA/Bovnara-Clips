@@ -1,2 +1,51 @@
 # Bovnara-Clips
-A Ai tool utalising trending media autonomously shortening long form content with the intent of viewers retention,maximum growth visibility and viewers retention and engagement metrics. 
+
+Turn a one-line idea into a finished AI video: brief, research, director's script,
+shot-by-shot prompts, cheap drafts, review, iteration and a stitched final cut.
+
+Most of the work is done by Claude Code following `CLAUDE.md` and the
+`direct-video` skill. Give it an idea; it writes the prompts.
+
+## Setup
+
+```bash
+npm install
+```
+
+Needs Node 18+ and `ffmpeg`. Keys go in `.env.local` (or `~/.supercmo/.env`), never in Git:
+
+- `FAL_KEY`: fal.ai (Seedance and other video models)
+- `HF_CREDENTIALS`: Higgsfield, as `KEY_ID:KEY_SECRET`
+
+## Commands
+
+```bash
+npm run clip -- new <slug>                       # create projects/<slug>/
+npm run clip -- estimate <slug>                  # cost of the next run, nothing generated
+npm run clip -- generate <slug>                  # dry run for paid providers
+npm run clip -- generate <slug> --yes            # generate missing shots
+npm run clip -- generate <slug> --shots a,b --yes  # regenerate only these shots
+npm run clip -- frames <slug>                    # contact sheets for review
+npm run clip -- stitch <slug>                    # join shots into <slug>.mp4
+npm run clip -- status <slug>                    # per-shot status and spend
+```
+
+New projects start on the free `mock` provider (ffmpeg test patterns), so the
+whole pipeline can be tried at $0. Switch `provider` and `model` in
+`prompts.json` to generate for real. Generation refuses to exceed `budget_usd`.
+
+## Project layout
+
+```
+projects/<slug>/
+  brief.md        idea, audience, platform, budget
+  script.md       director's script and shot list
+  prompts.json    provider, model, settings, one prompt per shot
+  results.json    every attempt: status, URL, prompt, estimated cost
+  iterations.md   review scores and what changed each pass
+  renders/        downloaded clips (git-ignored)
+  review/         contact sheets (git-ignored)
+  <slug>.mp4      stitched cut (git-ignored)
+```
+
+`projects/demo-sunset` is a worked example.

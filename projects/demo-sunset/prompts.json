@@ -1,0 +1,26 @@
+{
+  "project": "demo-sunset",
+  "provider": "mock",
+  "model": "test-pattern",
+  "aspect_ratio": "9:16",
+  "resolution": "480p",
+  "generate_audio": true,
+  "budget_usd": 5,
+  "shots": [
+    {
+      "id": "hook-flare",
+      "duration": 4,
+      "prompt": "Extreme close-up, eye level, slow push-in. A woman in her late twenties with long dark hair and a cream linen shirt, seen from behind; wind lifts her hair and low golden sunlight flares through it, a warm lens flare blooming across frame. 85mm lens, very shallow depth of field. Golden hour backlight, warm amber highlights, teal-tinted shadows, soft film grain, gentle halation. Sound: wind, a soft musical swell."
+    },
+    {
+      "id": "walk-reveal",
+      "duration": 4,
+      "prompt": "Medium-wide shot, low angle, camera tracking behind the subject. The same woman, long dark hair, cream linen shirt, olive trousers, walks through tall golden grass toward a cliff edge above the sea. 35mm lens. Golden hour, long soft shadows, warm amber highlights, teal-tinted shadows, soft film grain. Sound: footsteps in dry grass, wind."
+    },
+    {
+      "id": "sunset-crane",
+      "duration": 5,
+      "prompt": "Extreme wide shot, crane rising up and back from behind the subject. The same woman, long dark hair, cream linen shirt, stands still at the cliff edge as the sun sinks into a calm sea; the sky glows from orange to violet. 24mm lens. Warm amber highlights, teal-tinted shadows, soft film grain, gentle halation, cinematic. Sound: waves far below, music resolving."
+    }
+  ]
+}

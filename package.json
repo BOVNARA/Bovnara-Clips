@@ -1,9 +1,9 @@
 {
   "name": "bovnara-clips",
   "version": "1.0.0",
-  "description": "Seedance 2.5 text-to-video example using the Higgsfield SDK",
+  "description": "Idea-to-video pipeline: director scripts, prompt packs, generation, review and stitching",
   "scripts": {
-    "start": "tsx index.ts",
+    "clip": "tsx src/cli.ts",
     "typecheck": "tsc --noEmit"
   },
   "repository": {
@@ -18,8 +18,10 @@
   },
   "homepage": "https://github.com/BOVNARA/Bovnara-Clips#readme",
   "dependencies": {
+    "@fal-ai/client": "^1.11.0",
     "@higgsfield/client": "^0.2.6",
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

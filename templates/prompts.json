@@ -1,0 +1,16 @@
+{
+  "project": "{{slug}}",
+  "provider": "mock",
+  "model": "test-pattern",
+  "aspect_ratio": "9:16",
+  "resolution": "480p",
+  "generate_audio": true,
+  "budget_usd": 5,
+  "shots": [
+    {
+      "id": "hook",
+      "duration": 4,
+      "prompt": "Replace with the shot prompt."
+    }
+  ]
+}

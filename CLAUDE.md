@@ -1,7 +1,9 @@
 # Bovnara-Clips: how Claude works in this repo
 
 Read this first, every session. It is the standing workflow for turning any idea into
-finished AI video, and improving it with each pass.
+finished AI video, and improving it with each pass. The `direct-video` skill
+(`.claude/skills/direct-video/SKILL.md`) has the step-by-step commands; the CLI is
+`npm run clip -- <command> <slug>` (see README).
 
 ## The pipeline
 
