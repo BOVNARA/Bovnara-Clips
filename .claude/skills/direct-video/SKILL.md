@@ -39,19 +39,27 @@ grain) and each character's description once, then reuse them word for word.
 For long scripts or voiceover use the SuperCMO `writing-video-scripts` skill.
 When asked for variants, write each as its own project (`<slug>-genz`, `<slug>-luxury`).
 
-## 4. Prompt pack
-Write one prompt per shot into `prompts.json`. Use this order in every prompt:
+## 4. The novel, then the prompt
+Read `knowledge/learnings.md` first. Then, in `prompts.json`, write every shot in two layers:
 
-> **framing + camera move.** **subject** (fixed description) **+ action.**
-> **setting.** **lens.** **lighting.** **look** (palette, grade, grain). **Sound:** ...
+1. **`scene` (the novel).** Write the moment as prose from a screenplay-novel: the story
+   beat, what the character feels, the atmosphere, light, texture, sound, smell, heat.
+   Full artistry, no word limit. This is where the storytelling lives.
+2. **Direction fields, distilled from the scene:** `framing`, `camera` (a named move),
+   `subject` (a key from `characters`), `action` (one visible action), `setting`,
+   `atmosphere`, `lens`, `lighting`, `sound`. Turn unfilmable senses into filmable ones:
+   heat into shimmer, cold into breath fog, smell into a closed-eye inhale.
 
-- One action per shot. Name the camera move explicitly (slow push-in, dolly left,
-  crane up, orbit, handheld).
-- Repeat the character and look text exactly across shots; it holds consistency.
-- Describe what is visible, not story or feelings.
-- Shot `id`: lowercase, dashes. `duration`: 4-30 s.
+Put each character's fixed description in `characters` and the film's look in `look`
+once; the compiler inserts them verbatim into every prompt so shots stay consistent.
+For dialogue-heavy pieces use the SuperCMO `writing-video-scripts` skill.
 
-For complex shots use the SuperCMO `writing-video-prompts` skill.
+```bash
+npm run clip -- compile <slug>
+```
+Builds each model prompt, checks it and writes `projects/<slug>/compiled.md` (scene
+beside the exact prompt). Fix every error; fix each warning you agree with. Generation
+refuses to run while errors remain.
 
 ## 5. Pick the model, estimate, get approval
 Switch `provider`/`model` from mock when the user is ready to pay. Known models
@@ -82,12 +90,14 @@ sheet with the Read tool and look at it.** Score every shot 1-5 on the rubric in
 `iterations.md` and log the pass there.
 
 ## 8. Iterate
-Rewrite prompts only for shots that scored low, saying in `iterations.md` what
-failed and what you changed. Regenerate just those shots:
+Rewrite only shots that scored low: adjust the scene first, then the fields, then
+re-run `compile`. Say in `iterations.md` what failed and what you changed. Regenerate just those shots:
 ```bash
 npm run clip -- generate <slug> --shots shot-a,shot-b --yes
 ```
 Stop after 3 passes or when a pass doesn't raise the score, then report to the user.
+Add each lesson to `knowledge/learnings.md` (date, project, model, what failed, what
+fixed it) so the next project starts smarter.
 
 ## 9. Finish
 ```bash

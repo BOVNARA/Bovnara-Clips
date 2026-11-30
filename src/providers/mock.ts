@@ -8,7 +8,7 @@ import type { GenOutcome } from "./index.js";
  * Free stand-in for a video model: renders a labelled test pattern with ffmpeg.
  * Use it to test a project's whole pipeline (generate, review, stitch) at $0.
  */
-export async function generateMock(pack: PromptPack, shot: Shot, outDir: string): Promise<GenOutcome> {
+export async function generateMock(pack: PromptPack, shot: Shot, _prompt: string, outDir: string): Promise<GenOutcome> {
   const { w, h } = frameSize(pack.resolution, pack.aspect_ratio);
   const file = path.join(outDir, `${shot.id}.mock.mp4`);
   const label = `${shot.id}  ${shot.duration}s`.replace(/[:'\\]/g, " ");

@@ -2,7 +2,7 @@ import { fal } from "@fal-ai/client";
 import type { PromptPack, Shot } from "../schema.js";
 import type { GenOutcome } from "./index.js";
 
-export async function generateFal(pack: PromptPack, shot: Shot): Promise<GenOutcome> {
+export async function generateFal(pack: PromptPack, shot: Shot, prompt: string): Promise<GenOutcome> {
   const key = process.env.FAL_KEY;
   if (!key) return { status: "failed", error: "FAL_KEY is not set (.env.local or ~/.supercmo/.env)" };
   fal.config({ credentials: key });
@@ -10,7 +10,7 @@ export async function generateFal(pack: PromptPack, shot: Shot): Promise<GenOutc
   try {
     const result = await fal.subscribe(pack.model, {
       input: {
-        prompt: shot.prompt,
+        prompt,
         duration: String(shot.duration),
         resolution: pack.resolution,
         aspect_ratio: pack.aspect_ratio,

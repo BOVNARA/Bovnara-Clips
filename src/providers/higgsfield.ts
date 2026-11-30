@@ -2,7 +2,7 @@ import { config, higgsfield } from "@higgsfield/client/v2";
 import type { PromptPack, Shot } from "../schema.js";
 import type { GenOutcome } from "./index.js";
 
-export async function generateHiggsfield(pack: PromptPack, shot: Shot): Promise<GenOutcome> {
+export async function generateHiggsfield(pack: PromptPack, shot: Shot, prompt: string): Promise<GenOutcome> {
   const credentials = process.env.HF_CREDENTIALS;
   if (!credentials) return { status: "failed", error: "HF_CREDENTIALS is not set in .env.local" };
   config({ credentials });
@@ -10,7 +10,7 @@ export async function generateHiggsfield(pack: PromptPack, shot: Shot): Promise<
   try {
     const result = await higgsfield.subscribe(pack.model, {
       input: {
-        prompt: shot.prompt,
+        prompt,
         duration: shot.duration,
         resolution: pack.resolution,
         aspect_ratio: pack.aspect_ratio,

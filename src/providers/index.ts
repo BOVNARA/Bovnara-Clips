@@ -11,7 +11,7 @@ export interface GenOutcome {
   error?: string;
 }
 
-export type Generator = (pack: PromptPack, shot: Shot, outDir: string) => Promise<GenOutcome>;
+export type Generator = (pack: PromptPack, shot: Shot, prompt: string, outDir: string) => Promise<GenOutcome>;
 
 const GENERATORS: Record<ProviderName, Generator> = {
   mock: generateMock,

@@ -10,8 +10,8 @@
         "request_id": "mock-hook-flare",
         "file": "renders/hook-flare.v1.mp4",
         "est_cost_usd": 0,
-        "prompt": "Extreme close-up, eye level, slow push-in. A woman in her late twenties with long dark hair and a cream linen shirt, seen from behind; wind lifts her hair and low golden sunlight flares through it, a warm lens flare blooming across frame. 85mm lens, very shallow depth of field. Golden hour backlight, warm amber highlights, teal-tinted shadows, soft film grain, gentle halation. Sound: wind, a soft musical swell.",
-        "generated_at": "2026-11-30T14:37:34.800Z"
+        "prompt": "Extreme close-up at eye level, slow push-in. A woman in her late twenties with long dark wind-tangled hair, a loose cream linen shirt and olive trousers, seen mostly from behind, wind lifts her hair and low sunlight flares through every strand, glowing copper. Salt haze drifting in the air, a warm lens flare blooming slowly across frame. Shot on an 85mm lens, very shallow depth of field. Golden-hour backlight, the sun just out of frame. Warm amber highlights, teal-tinted shadows, soft 35mm film grain, gentle halation around bright edges, cinematic. Sound: a long gust of wind, a soft swell of strings.",
+        "generated_at": "2026-11-30T17:29:11.097Z"
       }
     ],
     "walk-reveal": [
@@ -23,19 +23,8 @@
         "request_id": "mock-walk-reveal",
         "file": "renders/walk-reveal.v1.mp4",
         "est_cost_usd": 0,
-        "prompt": "Medium-wide shot, low angle, camera tracking behind the subject. The same woman, long dark hair, cream linen shirt, olive trousers, walks through tall golden grass toward a cliff edge above the sea. 35mm lens. Golden hour, long soft shadows, warm amber highlights, teal-tinted shadows, soft film grain. Sound: footsteps in dry grass, wind.",
-        "generated_at": "2026-11-30T14:37:35.488Z"
-      },
-      {
-        "status": "completed",
-        "provider": "mock",
-        "model": "test-pattern",
-        "resolution": "480p",
-        "request_id": "mock-walk-reveal",
-        "file": "renders/walk-reveal.v2.mp4",
-        "est_cost_usd": 0,
-        "prompt": "Medium-wide shot, low angle, camera tracking behind the subject. The same woman, long dark hair, cream linen shirt, olive trousers, walks through tall golden grass toward a cliff edge above the sea. 35mm lens. Golden hour, long soft shadows, warm amber highlights, teal-tinted shadows, soft film grain. Sound: footsteps in dry grass, wind.",
-        "generated_at": "2026-11-30T14:37:52.150Z"
+        "prompt": "Medium-wide shot, low angle, steady tracking shot following behind her. A woman in her late twenties with long dark wind-tangled hair, a loose cream linen shirt and olive trousers, seen mostly from behind, walks through waist-high golden grass toward a cliff edge, the grass parting around her. A headland above a calm sea that glitters like hammered metal. Seed heads drifting in the light, her long shadow stretching back toward camera. Shot on a 35mm lens. Low golden-hour sun, long soft shadows. Warm amber highlights, teal-tinted shadows, soft 35mm film grain, gentle halation around bright edges, cinematic. Sound: dry grass brushing against fabric, footsteps, wind.",
+        "generated_at": "2026-11-30T17:29:11.770Z"
       }
     ],
     "sunset-crane": [
@@ -47,8 +36,8 @@
         "request_id": "mock-sunset-crane",
         "file": "renders/sunset-crane.v1.mp4",
         "est_cost_usd": 0,
-        "prompt": "Extreme wide shot, crane rising up and back from behind the subject. The same woman, long dark hair, cream linen shirt, stands still at the cliff edge as the sun sinks into a calm sea; the sky glows from orange to violet. 24mm lens. Warm amber highlights, teal-tinted shadows, soft film grain, gentle halation, cinematic. Sound: waves far below, music resolving.",
-        "generated_at": "2026-11-30T14:37:36.312Z"
+        "prompt": "Extreme wide shot, slow crane rising up and back from behind her. A woman in her late twenties with long dark wind-tangled hair, a loose cream linen shirt and olive trousers, seen mostly from behind, stands motionless at the cliff edge as the sun sinks into the sea. Vast calm sea to the horizon, the sky graded from orange through rose to violet, one early star at the top of frame. Shot on a 24mm lens. The sun half-submerged on the horizon, sky glowing. Warm amber highlights, teal-tinted shadows, soft 35mm film grain, gentle halation around bright edges, cinematic. Sound: waves breaking far below, the music resolving to one held note.",
+        "generated_at": "2026-11-30T17:29:12.526Z"
       }
     ]
   }

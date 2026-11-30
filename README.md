@@ -3,8 +3,10 @@
 Turn a one-line idea into a finished AI video: brief, research, director's script,
 shot-by-shot prompts, cheap drafts, review, iteration and a stitched final cut.
 
-Most of the work is done by Claude Code following `CLAUDE.md` and the
-`direct-video` skill. Give it an idea; it writes the prompts.
+Most of the work is done by an AI agent following `AGENTS.md` (shared by Claude Code,
+Codex, Cursor and others) and, in Claude Code, the `direct-video` skill. Give it an
+idea; it writes the story and the prompts. Each shot has a `scene` (the novel: story,
+emotion, senses) and direction fields that compile into the model prompt.
 
 ## Setup
 
@@ -21,6 +23,7 @@ Needs Node 18+ and `ffmpeg`. Keys go in `.env.local` (or `~/.supercmo/.env`), ne
 
 ```bash
 npm run clip -- new <slug>                       # create projects/<slug>/
+npm run clip -- compile <slug>                   # build + check prompts -> compiled.md
 npm run clip -- estimate <slug>                  # cost of the next run, nothing generated
 npm run clip -- generate <slug>                  # dry run for paid providers
 npm run clip -- generate <slug> --yes            # generate missing shots

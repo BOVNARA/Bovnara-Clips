@@ -6,11 +6,24 @@
   "resolution": "480p",
   "generate_audio": true,
   "budget_usd": 5,
+  "characters": {
+    "lead": "Replace with a fixed, visual description: age, hair, build, clothing."
+  },
+  "look": "Replace with the film's look: palette, grade, grain, era.",
   "shots": [
     {
       "id": "hook",
       "duration": 4,
-      "prompt": "Replace with the shot prompt."
+      "scene": "Replace with the novel for this moment: story beat, emotion, atmosphere, every sense.",
+      "framing": "Extreme close-up",
+      "camera": "slow push-in",
+      "subject": "lead",
+      "action": "Replace with one visible action.",
+      "setting": "",
+      "atmosphere": "",
+      "lens": "",
+      "lighting": "",
+      "sound": ""
     }
   ]
 }
