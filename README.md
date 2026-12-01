@@ -31,7 +31,16 @@ npm run clip -- generate <slug> --shots a,b --yes  # regenerate only these shots
 npm run clip -- frames <slug>                    # contact sheets for review
 npm run clip -- stitch <slug>                    # join shots into <slug>.mp4
 npm run clip -- status <slug>                    # per-shot status and spend
+npm run clip -- cast list                        # digital characters (see cast/README.md)
 ```
+
+Shots render in one of three modes, chosen automatically:
+
+| Mode | When | Model (fal) |
+|---|---|---|
+| text | no cast member, product or start image | Seedance 2.5 Flash text-to-video |
+| reference | the shot shows a cast member or product | Seedance 2.5 Flash reference-to-video |
+| image | the shot sets `start_image` (exact product photo as first frame) | Seedance 2.5 Flash image-to-video |
 
 New projects start on the free `mock` provider (ffmpeg test patterns), so the
 whole pipeline can be tried at $0. Switch `provider` and `model` in

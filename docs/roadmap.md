@@ -3,6 +3,11 @@
 Bovnara-Clips is the production engine behind two revenue tracks. Track A pays first;
 Track B compounds slowly and doubles as a portfolio.
 
+## Decision (2026-12-01)
+Locked: **Track A, agency video ads**, built on this pipeline, with a reusable cast of
+digital characters (including the owner's twin) and product-accurate shots. Track B
+(faceless YouTube) reuses the same cast and engine later.
+
 ## Positioning
 
 | | Track A: agency video ads | Track B: faceless YouTube |
@@ -26,8 +31,11 @@ Pairs with `/anthropic-skills:ad-creative-studio` (teardown, create, refine) for
 ## Phase 1: prove real output (Track A first)
 - [ ] Run `projects/demo-sunset` on fal (about $1.75): first real renders, check cost
       estimates against the bill, start filling `knowledge/learnings.md`.
-- [ ] Product-ad mode: animate the client's real product photo (image-to-video) so the
+- [x] Product-ad mode: animate the client's real product photo (image-to-video) so the
       product stays exact. Needed for the agency's anti-slop rule.
+- [x] Cast of digital characters with reference-to-video, consent guard and private photos.
+- [ ] Owner: add photos + consent for `cast/me`. Generate portraits for nadia, marcus, leo
+      (~$1 each budgeted) and check each one by eye.
 - [ ] Output ad sizes 1:1, 4:5, 9:16 with safe zones (no key text in top 14% / bottom 20%
       of 9:16) and a text overlay instead of generated text.
 - [ ] Outreach sample: 3 video concepts for one prospect from a teardown, labelled as

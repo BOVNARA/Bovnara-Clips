@@ -24,6 +24,10 @@ export const Shot = z
     lens: z.string().optional(),
     lighting: z.string().optional(),
     sound: z.string().optional(),
+    /** Extra characters or products whose reference images this shot should use. */
+    refs: z.array(z.string()).optional(),
+    /** Animate this exact image (path relative to the project) as the first frame. */
+    start_image: z.string().optional(),
     prompt: z.string().optional(),
   })
   .refine((s) => s.prompt || (s.framing && s.camera && s.action), {
@@ -39,8 +43,15 @@ export const PromptPack = z.object({
   resolution: z.enum(["480p", "720p", "1080p"]),
   generate_audio: z.boolean().default(true),
   budget_usd: z.number().positive(),
-  /** Fixed descriptions, keyed by name. A shot's `subject` names one; its text is inserted verbatim. */
+  /**
+   * Fixed descriptions, keyed by name. A shot's `subject` names one; its text is inserted
+   * verbatim. A value of "@cast:<name>" pulls the description and reference images from cast/.
+   */
   characters: z.record(z.string(), z.string()).default({}),
+  /** Products with real photos (paths relative to the project), keyed by name. */
+  products: z
+    .record(z.string(), z.object({ description: z.string().min(1), images: z.array(z.string()).min(1) }))
+    .default({}),
   /** The film's look (palette, grade, texture), appended to every compiled prompt. */
   look: z.string().optional(),
   shots: z.array(Shot).min(1),

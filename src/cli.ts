@@ -4,7 +4,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { PromptPack, type Results, type Shot } from "./schema.js";
-import { estimateShot, frameSize, knownModels } from "./pricing.js";
+import { estimateShot, frameSize, knownModels, PORTRAIT_EST_USD, PORTRAIT_MODEL } from "./pricing.js";
+import { resolveShotMedia, modelFor, type ShotMedia } from "./media.js";
+import { castDir, castRefs, listCast, loadCast, castBlockers } from "./cast.js";
 import { getGenerator } from "./providers/index.js";
 import { compileShot, lintShot } from "./compile.js";
 
@@ -75,18 +77,24 @@ function cmdNew(slug: string) {
   console.log(`Created projects/${slug}/ with: ${fs.readdirSync(dir).join(", ")}`);
 }
 
-function plan(pack: PromptPack, results: Results, only?: string[]) {
+function plan(pack: PromptPack, results: Results, dir: string, only?: string[]) {
   const shots = pack.shots.filter((s) =>
     only ? only.includes(s.id) : latest(results, s.id)?.status !== "completed",
   );
-  const rows = shots.map((s) => ({ shot: s, cost: estimateShot(pack, s) }));
+  const rows = shots.map((s) => {
+    const media = resolveShotMedia(pack, s, dir);
+    return { shot: s, media, cost: estimateShot(pack, s, media.mode) };
+  });
   const total = rows.reduce((a, r) => a + r.cost, 0);
   return { rows, total };
 }
 
-function printPlan(pack: PromptPack, results: Results, rows: { shot: Shot; cost: number }[], total: number) {
+function printPlan(pack: PromptPack, results: Results, rows: { shot: Shot; media: ShotMedia; cost: number }[], total: number) {
   console.log(`Provider: ${pack.provider}  Model: ${pack.model}  ${pack.resolution} ${pack.aspect_ratio}`);
-  for (const { shot, cost } of rows) console.log(`  ${shot.id.padEnd(20)} ${String(shot.duration).padStart(2)}s  ~${usd(cost)}`);
+  for (const { shot, media, cost } of rows) {
+    const refs = media.mode === "reference" ? ` (${media.refs.length} ref images)` : "";
+    console.log(`  ${shot.id.padEnd(20)} ${String(shot.duration).padStart(2)}s  ${media.mode.padEnd(10)}~${usd(cost)}${refs}`);
+  }
   console.log(`This run:      ~${usd(total)} for ${rows.length} shot(s)`);
   console.log(`Already spent: ~${usd(results.spent_estimate_usd)}`);
   console.log(`Budget cap:     ${usd(pack.budget_usd)}`);
@@ -97,7 +105,7 @@ function cmdEstimate(slug: string, args: string[]) {
   const pack = loadPack(dir);
   const results = loadResults(dir);
   const only = flag(args, "shots")?.split(",");
-  const { rows, total } = plan(pack, results, only);
+  const { rows, total } = plan(pack, results, dir, only);
   printPlan(pack, results, rows, total);
 }
 
@@ -114,7 +122,7 @@ async function cmdGenerate(slug: string, args: string[]) {
   const only = flag(args, "shots")?.split(",");
   if (only) for (const id of only) if (!pack.shots.some((s) => s.id === id)) die(`No shot "${id}" in prompts.json.`);
 
-  const { rows, total } = plan(pack, results, only);
+  const { rows, total } = plan(pack, results, dir, only);
   if (rows.length === 0) {
     console.log("Every shot already has a completed render. Pass --shots a,b to regenerate specific shots.");
     return;
@@ -122,8 +130,15 @@ async function cmdGenerate(slug: string, args: string[]) {
   printPlan(pack, results, rows, total);
 
   const errors = rows.flatMap(({ shot }) =>
-    lintShot(pack, shot).filter((i) => i.level === "error").map((i) => `${shot.id}: ${i.message}`),
+    lintShot(pack, shot, resolveShotMedia(pack, shot, dir))
+      .filter((i) => i.level === "error")
+      .map((i) => `${shot.id}: ${i.message}`),
   );
+  if (pack.provider === "higgsfield") {
+    for (const { shot, media } of rows) {
+      if (media.mode !== "text") errors.push(`${shot.id}: ${media.mode} shots need the fal provider`);
+    }
+  }
   if (errors.length) die(`Fix these before generating:\n  ${errors.join("\n  ")}`);
 
   if (results.spent_estimate_usd + total > pack.budget_usd) {
@@ -139,10 +154,10 @@ async function cmdGenerate(slug: string, args: string[]) {
   const generate = getGenerator(pack.provider);
   let failures = 0;
 
-  for (const { shot, cost } of rows) {
-    console.log(`\n[${shot.id}] submitting...`);
-    const prompt = compileShot(pack, shot);
-    const out = await generate(pack, shot, prompt, renders);
+  for (const { shot, media, cost } of rows) {
+    console.log(`\n[${shot.id}] submitting (${media.mode})...`);
+    const prompt = compileShot(pack, shot, media);
+    const out = await generate(pack, shot, prompt, media, renders);
     const attempt = (results.shots[shot.id]?.length ?? 0) + 1;
     let file: string | undefined;
 
@@ -162,7 +177,7 @@ async function cmdGenerate(slug: string, args: string[]) {
     (results.shots[shot.id] ??= []).push({
       status: out.status,
       provider: pack.provider,
-      model: pack.model,
+      model: modelFor(pack, media.mode),
       resolution: pack.resolution,
       request_id: out.request_id,
       video_url: pack.provider === "mock" ? undefined : out.video_url,
@@ -214,13 +229,16 @@ function cmdCompile(slug: string) {
   const md = [`# Compiled prompts: ${slug}`, "", "Generated by `npm run clip -- compile`. Edit prompts.json, not this file.", ""];
 
   for (const shot of pack.shots) {
-    const prompt = compileShot(pack, shot);
-    const issues = lintShot(pack, shot);
+    const media = resolveShotMedia(pack, shot, dir);
+    const prompt = compileShot(pack, shot, media);
+    const issues = lintShot(pack, shot, media);
     errors += issues.filter((i) => i.level === "error").length;
     warnings += issues.filter((i) => i.level === "warn").length;
     const words = prompt.split(/\s+/).length;
 
-    md.push(`## ${shot.id} (${shot.duration}s)`, "");
+    md.push(`## ${shot.id} (${shot.duration}s, ${media.mode} mode)`, "");
+    if (media.startImage) md.push(`First frame: \`${path.relative(dir, media.startImage)}\``, "");
+    if (media.refs.length) md.push(`References: ${media.refs.map((r, i) => `@Image${i + 1} ${r.label}`).join(", ")}`, "");
     if (shot.scene) md.push("**Scene**", "", `> ${shot.scene.trim().replace(/\n/g, "\n> ")}`, "");
     md.push(`**Prompt sent to the model** (${words} words)`, "", "```text", prompt, "```", "");
     if (issues.length) md.push("**Checks**", "", ...issues.map((i) => `- ${i.level}: ${i.message}`), "");
@@ -290,6 +308,98 @@ function cmdStatus(slug: string) {
   }
 }
 
+// ---------- cast ----------
+
+function cmdCastNew(name: string, args: string[]) {
+  const kind = flag(args, "kind") ?? "synthetic";
+  if (!["self", "real-person", "synthetic"].includes(kind)) die(`--kind must be self, real-person or synthetic`);
+  const dir = castDir(name);
+  if (fs.existsSync(dir)) die(`cast/${name} already exists.`);
+  fs.mkdirSync(path.join(dir, "refs", "private"), { recursive: true });
+  const profile = {
+    name,
+    kind,
+    description: "Replace with a fixed visual description: age, face, hair, build, signature clothing.",
+    consent: null,
+    voice: null,
+    notes:
+      kind === "synthetic"
+        ? "AI-generated person. Label as AI where platforms require it."
+        : 'Real photos go in refs/private/ (never committed). Before use, replace consent null with {"given_by": "...", "date": "YYYY-MM-DD", "scope": "what this likeness may be used for"}.',
+  };
+  fs.writeFileSync(path.join(dir, "profile.json"), JSON.stringify(profile, null, 2) + "\n");
+  console.log(`Created cast/${name}/ (${kind}).`);
+  console.log(kind === "synthetic"
+    ? `Next: write the description in profile.json, then: npm run clip -- cast portrait ${name}`
+    : `Next: fill description and consent in profile.json, and put 3-6 clear photos in cast/${name}/refs/private/`);
+}
+
+function cmdCastShow(name: string) {
+  const p = loadCast(name);
+  const refs = castRefs(name, 99);
+  console.log(`${p.name} (${p.kind})`);
+  console.log(`  description: ${p.description}`);
+  console.log(`  consent:     ${p.consent ? `${p.consent.given_by}, ${p.consent.date}: ${p.consent.scope}` : "none"}`);
+  console.log(`  voice:       ${p.voice ? `${p.voice.provider} ${p.voice.voice_id}` : "none"}`);
+  console.log(`  refs:        ${refs.length ? refs.map((r) => path.relative(ROOT, r)).join(", ") : "none"}`);
+  const blockers = castBlockers(p);
+  if (refs.length === 0) blockers.push("no reference images");
+  console.log(blockers.length ? `  NOT READY:   ${blockers.join("; ")}` : "  ready to use as \"@cast:" + name + "\"");
+}
+
+function cmdCastList() {
+  const names = listCast();
+  if (!names.length) return console.log("No cast yet. Create one: npm run clip -- cast new <name> --kind synthetic|self|real-person");
+  for (const n of names) {
+    const p = loadCast(n);
+    const ready = castBlockers(p).length === 0 && castRefs(n).length > 0;
+    console.log(`  ${n.padEnd(16)} ${p.kind.padEnd(12)} ${String(castRefs(n, 99).length).padStart(2)} refs  ${ready ? "ready" : "not ready"}`);
+  }
+}
+
+async function cmdCastPortrait(name: string, args: string[]) {
+  const p = loadCast(name);
+  if (p.kind !== "synthetic") die(`"${name}" is a real person: use real photos in cast/${name}/refs/private/, not generated ones.`);
+  if (p.description.startsWith("Replace with")) die(`Write the description in cast/${name}/profile.json first.`);
+
+  const prompt =
+    `Character reference sheet of one person: ${p.description}. ` +
+    "Three views side by side on a plain light-grey studio background: front, three-quarter and profile, " +
+    "full head and shoulders, neutral expression, soft even studio lighting, photorealistic, sharp focus, " +
+    "no text, no logos, same person and same clothing in every view.";
+
+  console.log(`Model: ${PORTRAIT_MODEL}  Estimate: ~${usd(PORTRAIT_EST_USD)} (budgeted high; fal's unit is unspecified)`);
+  if (!args.includes("--yes")) return console.log("Dry run: nothing was submitted. Re-run with --yes to spend this.");
+  const key = process.env.FAL_KEY;
+  if (!key) die("FAL_KEY is not set (.env.local or ~/.supercmo/.env)");
+
+  const { fal } = await import("@fal-ai/client");
+  fal.config({ credentials: key });
+  const result = await fal.subscribe(PORTRAIT_MODEL, {
+    input: { prompt, aspect_ratio: "16:9", resolution: "2K", output_format: "png", num_images: 1 },
+    logs: false,
+  });
+  const url = (result.data as { images?: { url?: string }[] })?.images?.[0]?.url;
+  if (!url) die(`No image returned (request ${result.requestId}).`);
+  const refsDir = path.join(castDir(name), "refs");
+  const n = fs.readdirSync(refsDir).filter((f) => f.startsWith("portrait-")).length + 1;
+  const file = path.join(refsDir, `portrait-${n}.png`);
+  await download(url, file);
+  console.log(`Saved ${path.relative(ROOT, file)}. Look at it before using it; regenerate if the face or clothing is off.`);
+}
+
+async function cmdCast(sub: string, args: string[]) {
+  const name = args[0];
+  if (sub === "list") return cmdCastList();
+  if (!name) die("Missing cast name.");
+  switch (sub) {
+    case "new": return cmdCastNew(name, args);
+    case "show": return cmdCastShow(name);
+    case "portrait": return cmdCastPortrait(name, args);
+    default: die(`Unknown cast command "${sub}".`);
+  }
+}
+
 const HELP = `Usage: npm run clip -- <command> <slug> [options]
 
   new <slug>                      Create projects/<slug>/ from templates
@@ -302,11 +412,18 @@ const HELP = `Usage: npm run clip -- <command> <slug> [options]
   stitch <slug>                   Join the latest render of every shot into <slug>.mp4
   status <slug>                   Show each shot's latest status and spend
 
+  cast list                       List digital characters and whether they're ready
+  cast new <name> --kind synthetic|self|real-person
+                                  Create cast/<name>/ (real people need consent + photos)
+  cast show <name>                Show a cast member's profile, references and blockers
+  cast portrait <name> [--yes]    Generate a reference sheet for a synthetic character
+
 Known models: ${knownModels().join(", ")}`;
 
 async function main() {
   const [cmd, slug, ...rest] = process.argv.slice(2);
   if (!cmd || cmd === "help" || cmd === "--help") return console.log(HELP);
+  if (cmd === "cast") return cmdCast(slug ?? "", rest);
   if (!slug) die(`Missing project slug.\n\n${HELP}`);
 
   switch (cmd) {

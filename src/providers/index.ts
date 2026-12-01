@@ -1,4 +1,5 @@
 import type { PromptPack, ProviderName, Shot } from "../schema.js";
+import type { ShotMedia } from "../media.js";
 import { generateMock } from "./mock.js";
 import { generateFal } from "./fal.js";
 import { generateHiggsfield } from "./higgsfield.js";
@@ -11,7 +12,9 @@ export interface GenOutcome {
   error?: string;
 }
 
-export type Generator = (pack: PromptPack, shot: Shot, prompt: string, outDir: string) => Promise<GenOutcome>;
+export type Generator = (
+  pack: PromptPack, shot: Shot, prompt: string, media: ShotMedia, outDir: string,
+) => Promise<GenOutcome>;
 
 const GENERATORS: Record<ProviderName, Generator> = {
   mock: generateMock,

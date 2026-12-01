@@ -1,4 +1,5 @@
 import type { PromptPack, Shot } from "./schema.js";
+import { modelFor, type ShotMode } from "./media.js";
 
 // Rates checked 2026-11-30. Re-check before big runs: prices change.
 // fal Seedance bills per 1,000 video tokens; Higgsfield bills per output second.
@@ -11,6 +12,8 @@ const RATES: Record<string, Rate> = {
   "mock:test-pattern": { kind: "free" },
   "fal:bytedance/seedance-2.5/flash/text-to-video": { kind: "tokens", usdPer1k: 0.014 },
   "fal:bytedance/seedance-2.5/us/text-to-video": { kind: "tokens", usdPer1k: 0.0214 },
+  "fal:bytedance/seedance-2.5/flash/image-to-video": { kind: "tokens", usdPer1k: 0.014 },
+  "fal:bytedance/seedance-2.5/flash/reference-to-video": { kind: "tokens", usdPer1k: 0.014 },
   "fal:bytedance/seedance-2.0/mini/text-to-video": { kind: "tokens", usdPer1k: 0.007 },
   // Higgsfield publishes the 480p draft and 1080p rates only; 720p is billed
   // at the 1080p rate here so the estimate errs high.
@@ -30,8 +33,8 @@ export function frameSize(resolution: string, aspect: string): { w: number; h: n
 }
 
 /** Estimated USD for one shot. Throws for a model with no known rate. */
-export function estimateShot(pack: PromptPack, shot: Shot): number {
-  const key = `${pack.provider}:${pack.model}`;
+export function estimateShot(pack: PromptPack, shot: Shot, mode: ShotMode = "text"): number {
+  const key = `${pack.provider}:${modelFor(pack, mode)}`;
   const rate = RATES[key];
   if (!rate) {
     throw new Error(
@@ -49,6 +52,13 @@ export function estimateShot(pack: PromptPack, shot: Shot): number {
   const tokens = (w * h * 24 * shot.duration) / 1024;
   return (tokens / 1000) * rate.usdPer1k;
 }
+
+/**
+ * Cast portraits. fal lists Nano Banana 2.1 at "$1 per unit" without saying what a unit is,
+ * so this budgets $1 per image, which errs high. Check the bill after the first run.
+ */
+export const PORTRAIT_MODEL = "google/nano-banana-2.1";
+export const PORTRAIT_EST_USD = 1;
 
 export function knownModels(): string[] {
   return Object.keys(RATES);

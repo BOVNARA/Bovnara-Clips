@@ -1,4 +1,5 @@
 import type { PromptPack, Shot } from "./schema.js";
+import { describe, type ShotMedia } from "./media.js";
 
 const sentence = (s?: string) => {
   const t = s?.trim();
@@ -11,10 +12,15 @@ const sentence = (s?: string) => {
  * Builds the model prompt from a shot's direction fields, in the order video models
  * follow best: shot and camera first, then who and what, then where, then look and sound.
  */
-export function compileShot(pack: PromptPack, shot: Shot): string {
-  if (shot.prompt) return shot.prompt.trim();
+export function compileShot(pack: PromptPack, shot: Shot, media?: ShotMedia): string {
+  // Reference mode: tell the model which image is which (it reads them as @Image1, @Image2...).
+  const legend =
+    media?.mode === "reference"
+      ? `Reference images: ${media.refs.map((r, i) => `@Image${i + 1} is ${r.label}`).join("; ")}. Keep their faces, build, clothing and product details exactly as shown.`
+      : "";
+  if (shot.prompt) return [shot.prompt.trim(), legend].filter(Boolean).join(" ");
 
-  const subject = shot.subject ? pack.characters[shot.subject] ?? shot.subject : "";
+  const subject = shot.subject ? describe(pack, shot.subject) ?? shot.subject : "";
   const parts = [
     sentence(`${shot.framing}, ${shot.camera}`),
     sentence([subject, shot.action].filter(Boolean).join(", ")),
@@ -24,6 +30,7 @@ export function compileShot(pack: PromptPack, shot: Shot): string {
     sentence(shot.lighting),
     sentence(pack.look),
     shot.sound && pack.generate_audio ? sentence(`Sound: ${shot.sound}`) : "",
+    legend,
   ];
   return parts.filter(Boolean).join(" ");
 }
@@ -40,13 +47,14 @@ const NON_VISUAL = /\b(smell|scent|aroma|odou?r|taste|tastes|feels like|fragranc
 const SEQUENCE = /\b(then|after that|afterwards|next,|finally)\b/i;
 
 /** Flags common reasons a shot comes back wrong. Heuristics: a warning is a prompt to look, not a verdict. */
-export function lintShot(pack: PromptPack, shot: Shot): LintIssue[] {
+export function lintShot(pack: PromptPack, shot: Shot, media?: ShotMedia): LintIssue[] {
   const issues: LintIssue[] = [];
-  const prompt = compileShot(pack, shot);
+  const prompt = compileShot(pack, shot, media);
   const words = prompt.split(/\s+/).filter(Boolean).length;
 
-  if (shot.subject && !pack.characters[shot.subject]) {
-    issues.push({ level: "error", message: `subject "${shot.subject}" is not defined in "characters"` });
+  if (media) for (const message of media.errors) issues.push({ level: "error", message });
+  else if (shot.subject && !describe(pack, shot.subject)) {
+    issues.push({ level: "error", message: `"${shot.subject}" is not defined in "characters" or "products"` });
   }
   if (!CAMERA_WORDS.test(prompt)) {
     issues.push({ level: "warn", message: "no camera move named (e.g. slow push-in, dolly left, crane up, static)" });

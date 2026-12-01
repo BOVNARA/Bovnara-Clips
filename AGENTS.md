@@ -32,6 +32,13 @@ Each stage writes a file in `projects/<slug>/`.
      cold becomes breath fog, smell becomes a closed-eye inhale.
    - `characters` and `look` live once at the top and are inserted verbatim into every
      prompt, which keeps faces, wardrobe and grade consistent across shots.
+   - **Cast** (`cast/`, see `cast/README.md`): reusable digital characters, including the
+     owner's own twin (`cast/me`). Use one as `"host": "@cast:nadia"`. Shots showing a cast
+     member automatically use **reference mode**: their reference images go to the model.
+   - **Products**: `"products": {"bottle": {"description": "...", "images": ["assets/bottle.jpg"]}}`
+     with the client's real photos in `projects/<slug>/assets/`. Put a product in a shot's
+     `subject` or `refs` for reference mode, or set `start_image` to animate the exact photo
+     (**image mode**: use it for hero product shots so the product stays identical).
 5. **Compile and check**: `npm run clip -- compile <slug>` builds each prompt, flags flaws
    and writes `compiled.md`. Fix every error and every warning you agree with.
 6. **Estimate and approve**: `npm run clip -- estimate <slug>`. Show the cost; wait for a yes.
@@ -49,5 +56,8 @@ Each stage writes a file in `projects/<slug>/`.
   `--yes` without the user's approval of that estimate.
 - Never request, print, log or commit API keys. Keys live in `.env.local` or
   `~/.supercmo/.env`, entered by the user locally, never pasted into chat.
-- Only use footage and likenesses the user has rights to.
+- Only use footage and likenesses the user has rights to. Real people (including the
+  owner) need recorded consent in their cast profile; generation refuses without it.
+  Their photos live in git-ignored `refs/private/` folders: **this repo is public**.
+- Never present an AI-generated person as a real customer; follow platform AI-disclosure rules.
 - Report a shot as done only when the CLI printed a completed render.

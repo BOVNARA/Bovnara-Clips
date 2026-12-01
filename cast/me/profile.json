@@ -1,0 +1,8 @@
+{
+  "name": "me",
+  "kind": "self",
+  "description": "Replace with a fixed visual description: age, face, hair, build, signature clothing.",
+  "consent": null,
+  "voice": null,
+  "notes": "Real photos go in refs/private/ (never committed). Before use, replace consent null with {\"given_by\": \"...\", \"date\": \"YYYY-MM-DD\", \"scope\": \"what this likeness may be used for\"}."
+}

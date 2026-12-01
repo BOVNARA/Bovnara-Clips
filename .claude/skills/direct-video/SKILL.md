@@ -52,6 +52,15 @@ Read `knowledge/learnings.md` first. Then, in `prompts.json`, write every shot i
 
 Put each character's fixed description in `characters` and the film's look in `look`
 once; the compiler inserts them verbatim into every prompt so shots stay consistent.
+
+**Digital characters and products** (strongest consistency):
+- `npm run clip -- cast list` shows the cast. Use one as `"host": "@cast:nadia"`; any shot
+  whose `subject` or `refs` names it goes to the model with its reference images.
+  The owner's twin is `@cast:me` (needs their photos and consent first; see `cast/README.md`).
+- Client products go in `products` with real photos in `projects/<slug>/assets/`. For the
+  hero product shot set `start_image` so the exact photo is animated. Never let the model
+  invent the product.
+- Reference and image modes run on `fal` only.
 For dialogue-heavy pieces use the SuperCMO `writing-video-scripts` skill.
 
 ```bash

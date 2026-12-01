@@ -12,3 +12,6 @@ dist/
 projects/*/renders/
 projects/*/review/
 projects/*/*.mp4
+
+# Photos of real people never leave this machine (the repo is public)
+cast/*/refs/private/

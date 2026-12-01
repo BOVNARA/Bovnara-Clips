@@ -1,8 +1,12 @@
 import { config, higgsfield } from "@higgsfield/client/v2";
 import type { PromptPack, Shot } from "../schema.js";
+import type { ShotMedia } from "../media.js";
 import type { GenOutcome } from "./index.js";
 
-export async function generateHiggsfield(pack: PromptPack, shot: Shot, prompt: string): Promise<GenOutcome> {
+export async function generateHiggsfield(pack: PromptPack, shot: Shot, prompt: string, media: ShotMedia): Promise<GenOutcome> {
+  if (media.mode !== "text") {
+    return { status: "failed", error: "cast, product and start-image shots run on the fal provider; Higgsfield here is text-to-video only" };
+  }
   const credentials = process.env.HF_CREDENTIALS;
   if (!credentials) return { status: "failed", error: "HF_CREDENTIALS is not set in .env.local" };
   config({ credentials });

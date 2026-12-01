@@ -15,5 +15,8 @@ No secrets here.
 - Added the two-layer shot: `scene` (the novel) and direction fields that compile to
   the model prompt, plus a checker that blocks known prompt flaws.
 - Moved the workflow to `AGENTS.md` so other agents share it; `CLAUDE.md` imports it.
+- 2026-12-01: locked Track A (agency video ads). Added the cast (`cast/`): owner twin
+  `me` plus synthetic presenters nadia, marcus, leo; reference and image modes on fal
+  Seedance 2.5 Flash; consent guard; real photos git-ignored because the repo is public.
 - Not done yet: a real paid generation, image-to-video keyframes for character
   consistency, captions, voiceover, 1080p finalization, Render deploy.
