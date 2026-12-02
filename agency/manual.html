@@ -1,0 +1,207 @@
+<title>Agency Operating Manual</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a field manual. Sticky section nav on top, one column of sections, commands set in mono. */
+:root {
+  --bg: #f4f6f5; --surface: #ffffff; --ink: #12302c; --muted: #546864; --line: #d5dedb;
+  --accent: #0f6b5c; --accent-soft: #dcefe9; --warn: #9a5b00; --warn-soft: #fbefd9;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg:#0e1816; --surface:#15221f; --ink:#e6efec; --muted:#9db2ad; --line:#2a3a36; --accent:#5cc4ae; --accent-soft:#1b3530; --warn:#f0b65c; --warn-soft:#33270f; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg:#0e1816; --surface:#15221f; --ink:#e6efec; --muted:#9db2ad; --line:#2a3a36; --accent:#5cc4ae; --accent-soft:#1b3530; --warn:#f0b65c; --warn-soft:#33270f; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+nav .in { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 10px; display: flex; gap: 6px; overflow-x: auto; }
+nav a { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); text-decoration: none; padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); color: var(--accent); outline: none; }
+.wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 64px; display: grid; gap: 48px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.35rem, 3.5vw, 1.8rem); font-weight: 800; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; max-width: 65ch; }
+section { display: grid; gap: 16px; scroll-margin-top: 64px; }
+.eyebrow { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 1.12rem; color: var(--muted); }
+code, .cmd { font-family: var(--mono); font-size: 0.88em; }
+code { background: var(--accent-soft); color: var(--accent); padding: 1px 5px; border-radius: 4px; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.94rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checks li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 6px; align-items: start; }
+.checks input { margin-top: 5px; width: 1rem; height: 1rem; accent-color: var(--accent); }
+.checks label { min-width: 0; }
+.warn { background: var(--warn-soft); color: var(--ink); border-left: 3px solid var(--warn); padding: 12px 14px; border-radius: 6px; }
+.warn strong { color: var(--warn); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid2 > * { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+ul.plain { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+.note { font-size: 0.85rem; color: var(--muted); }
+@media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+
+<nav aria-label="Sections"><div class="in">
+  <a href="#business">Business</a><a href="#offer">Packages</a><a href="#setup">Setup</a>
+  <a href="#week">Your week</a><a href="#commands">Commands</a><a href="#pipeline">Video pipeline</a>
+  <a href="#cast">Cast</a><a href="#rules">Rules</a><a href="#plan">90 days</a><a href="#files">Files</a>
+</div></nav>
+
+<div class="wrap">
+  <header style="display:grid;gap:14px">
+    <span class="eyebrow">Read this first</span>
+    <h1>Agency operating manual</h1>
+    <p class="lede">Everything you've built, in one place: what you sell, how to set it up, what to do each week, and which command does each job. Claude does the research, drafting and production. You approve, send, take calls and get paid.</p>
+  </header>
+
+  <section id="business">
+    <span class="eyebrow">The business</span>
+    <h2>A creative testing service, not an AI video shop</h2>
+    <p>You find the ads that have run longest in a brand's category, rebuild those patterns in the brand's own look from its real product photos, and test them against the brand's current ads. The AI pipeline is how you keep costs low. The thing you sell is lower cost per purchase.</p>
+    <div class="tbl"><table>
+      <tr><th>Who</th><td>UK brands selling physical products online, 10+ ads live on Meta, roughly £10k+ a month on paid social, 2-50 staff</td></tr>
+      <tr><th>Lead niche</th><td>Modest fashion. Ramadan 2027 starts around 8 February, so brands buy creative from December.</td></tr>
+      <tr><th>Why it can work</th><td>Service businesses get paid within weeks and keep 75-95% gross margin. About 12 clients at ~£5.5k a month reaches ~£800k a year.</td></tr>
+      <tr><th>Honest odds</th><td>Year one realistically £150-300k. £800k is a year 2-3 target with 2-3 contractors. Evidence: <code>reports/AI video agency path to 1M.md</code></td></tr>
+    </table></div>
+  </section>
+
+  <section id="offer">
+    <span class="eyebrow">Packages</span>
+    <h2>What you sell and for how much</h2>
+    <div class="tbl"><table>
+      <tr><th>Package</th><th>What's in it</th><th>Founding (first 3)</th><th>Standard</th></tr>
+      <tr><td>Creative Sprint</td><td>Teardown, 4 concepts, 8-12 ads in 3 sizes, results vs current ads</td><td class="num">£1,250</td><td class="num">£3,000</td></tr>
+      <tr><td>Core</td><td>~20 ads a month, monthly teardown, fortnightly keep/kill notes. 3-month minimum.</td><td class="num">£2,500/mo</td><td class="num">£5,000/mo</td></tr>
+      <tr><td>Scale</td><td>30+ ads a month, TikTok cuts, weekly reporting</td><td class="num">n/a</td><td class="num">£8,000/mo</td></tr>
+    </table></div>
+    <p class="note">Founding prices buy permission to publish anonymised results. 50% upfront, 50% on delivery. Full details: <code>agency/offer.md</code>. Offer sheet to send prospects: <code>agency/offer-sheet.html</code> (share it from its page first).</p>
+  </section>
+
+  <section id="setup">
+    <span class="eyebrow">Setup, once</span>
+    <h2>Do these before your first pitch</h2>
+    <ul class="checks">
+      <li><input type="checkbox" id="s1"><label for="s1"><strong>Make the GitHub repo private.</strong> Settings, Danger Zone, Change visibility. It's public now.</label></li>
+      <li><input type="checkbox" id="s2"><label for="s2"><strong>Rotate the keys you pasted in chat</strong> (fal, Higgsfield, Hugging Face). Put new ones in <code>~/.supercmo/.env</code> yourself.</label></li>
+      <li><input type="checkbox" id="s3"><label for="s3"><strong>Top up fal by about £10</strong> and set a spend cap in its dashboard.</label></li>
+      <li><input type="checkbox" id="s4"><label for="s4"><strong>Merge the branch</strong> <code>claude/upbeat-carson-079s4l</code> into <code>main</code>.</label></li>
+      <li><input type="checkbox" id="s5"><label for="s5"><strong>Share the offer sheet</strong> from its Share menu so prospects can open the link.</label></li>
+      <li><input type="checkbox" id="s6"><label for="s6"><strong>Set up your twin</strong> (optional): photos in <code>cast/me/refs/private/</code>, description and consent in <code>cast/me/profile.json</code>.</label></li>
+      <li><input type="checkbox" id="s7"><label for="s7"><strong>Update your account's operator skill</strong> to the new prices, or keep in mind that <code>agency/offer.md</code> overrides it.</label></li>
+    </ul>
+    <p class="note">Ticks here are for your own reading; they aren't saved.</p>
+  </section>
+
+  <section id="week">
+    <span class="eyebrow">Your week, around shifts</span>
+    <h2>10-20 hours, in short blocks</h2>
+    <div class="tbl"><table>
+      <tr><th>When</th><th>Do</th></tr>
+      <tr><td>Off-day, 90 min</td><td>Run <code>/agency</code>, approve 10 prospects, record 3 Looms, send</td></tr>
+      <tr><td>Off-day, 90 min</td><td>Approve concepts and drops for paying clients</td></tr>
+      <tr><td>Before a shift, 30 min</td><td>Send the follow-ups Claude drafted (day 3, 7, 14)</td></tr>
+      <tr><td>Weekly, 30 min</td><td>Update numbers in the pipeline; check the kill switch</td></tr>
+    </table></div>
+    <p>Weekly targets: <strong>10</strong> new prospects, <strong>10</strong> personalised messages with a Loom, all follow-ups sent, <strong>1-2</strong> calls booked. Never plan deep work straight after a night shift.</p>
+  </section>
+
+  <section id="commands">
+    <span class="eyebrow">Commands in Claude Code</span>
+    <h2>One command per job</h2>
+    <div class="tbl"><table>
+      <tr><th>Type</th><th>You get</th></tr>
+      <tr><td class="cmd">/agency</td><td>Your one next action and this week's numbers</td></tr>
+      <tr><td class="cmd">/agency prospect</td><td>10 qualified brands added to your private pipeline, for approval</td></tr>
+      <tr><td class="cmd">/agency pitch &lt;brand&gt;</td><td>Scored teardown, 3 spec concepts, outreach drafts, a 90-second Loom script</td></tr>
+      <tr><td class="cmd">/agency call &lt;brand&gt;</td><td>One-page brief before a sales call</td></tr>
+      <tr><td class="cmd">/agency proposal &lt;brand&gt;</td><td>Proposal from your call notes</td></tr>
+      <tr><td class="cmd">/agency sprint &lt;brand&gt;</td><td>The client sprint: research, concepts, production, compliance check, delivery folder</td></tr>
+      <tr><td class="cmd">/agency report &lt;brand&gt;</td><td>Results report from the client's numbers, with the next package</td></tr>
+      <tr><td class="cmd">/direct-video</td><td>Any video from a one-line idea</td></tr>
+    </table></div>
+    <p class="note">Your account skills do the specialist work underneath: <code>client-acquisition-engine</code>, <code>ad-research-catalogue</code>, <code>ai-creative-agency-operator</code>, plus the SuperCMO skills for prompts and scripts.</p>
+  </section>
+
+  <section id="pipeline">
+    <span class="eyebrow">The video pipeline</span>
+    <h2>Idea in, tested ads out</h2>
+    <div class="tbl"><table>
+      <tr><th>Step</th><th>Command</th><th>What it does</th></tr>
+      <tr><td>Start</td><td class="cmd">npm run clip -- new &lt;slug&gt;</td><td>Creates the project folder from templates</td></tr>
+      <tr><td>Write</td><td>Claude</td><td>Brief, research, director's script, then each shot as a novel-style scene plus camera, lens, lighting and action</td></tr>
+      <tr><td>Check</td><td class="cmd">npm run clip -- compile &lt;slug&gt;</td><td>Builds each model prompt and blocks known flaws</td></tr>
+      <tr><td>Price</td><td class="cmd">npm run clip -- estimate &lt;slug&gt;</td><td>Cost of the run; nothing is spent</td></tr>
+      <tr><td>Make</td><td class="cmd">npm run clip -- generate &lt;slug&gt; --yes</td><td>Cheap 480p drafts; refuses to pass the budget cap</td></tr>
+      <tr><td>Review</td><td class="cmd">npm run clip -- frames &lt;slug&gt;</td><td>Four frames per shot to judge by eye</td></tr>
+      <tr><td>Fix</td><td class="cmd">generate &lt;slug&gt; --shots a,b --yes</td><td>Regenerates only the weak shots (max 3 passes)</td></tr>
+      <tr><td>Finish</td><td class="cmd">npm run clip -- stitch &lt;slug&gt;</td><td>Joins the shots into one video</td></tr>
+    </table></div>
+    <p>Three render modes are picked automatically: <strong>text</strong>, <strong>reference</strong> (a cast member or product's photos go to the model, so faces and products stay the same) and <strong>image</strong> (the client's exact product photo is animated). New projects start on a free test provider; switch to fal when you're ready to pay. Seedance 2.5 Flash costs about $0.54 for a 4-second 480p shot.</p>
+  </section>
+
+  <section id="cast">
+    <span class="eyebrow">Digital cast</span>
+    <h2>Reusable characters</h2>
+    <div class="grid2">
+      <div><h3>Your twin <code>me</code></h3><p>Locked until you add photos and consent. Use it for your own agency marketing, labelled as AI.</p></div>
+      <div><h3><code>nadia</code></h3><p>Finance and halal-money educator in a hijab. Good for modest-fashion and faith-aware content.</p></div>
+      <div><h3><code>marcus</code></h3><p>Authoritative narrator for business and documentary-style explainers.</p></div>
+      <div><h3><code>leo</code></h3><p>UGC-style creator for product demos and how-tos.</p></div>
+    </div>
+    <p class="note">Commands: <code>npm run clip -- cast list</code>, <code>cast show &lt;name&gt;</code>, <code>cast portrait &lt;name&gt; --yes</code> (about $1 per AI character). Details: <code>cast/README.md</code>.</p>
+  </section>
+
+  <section id="rules">
+    <span class="eyebrow">Rules that protect you</span>
+    <h2>Never break these</h2>
+    <div class="warn"><strong>Fake reviews are illegal in the UK.</strong> Never present an AI person as a customer or write testimonials. The DMCC Act allows fines up to 10% of turnover.</div>
+    <ul class="plain">
+      <li>Product shots come from the brand's real photos; the product must match exactly.</li>
+      <li>No unsubstantiated claims ("best", "#1", "clinically proven"); no health outcomes.</li>
+      <li>Reuse competitors' structures, never their logos, words or footage.</li>
+      <li>Real people, you included, need written consent before their likeness is used.</li>
+      <li>Every ad passes <code>agency/templates/compliance-checklist.md</code> before it leaves.</li>
+      <li>Estimate before every paid generation; nothing is sent, spent or invoiced without your yes.</li>
+      <li>No alcohol, gambling, adult, interest-lending or BNPL clients. Fees for work, fixed bonuses only, no interest. Confirm contract terms with a scholar.</li>
+      <li>Never paste API keys into chat; real client data stays in <code>agency/private/</code>.</li>
+    </ul>
+  </section>
+
+  <section id="plan">
+    <span class="eyebrow">The next 90 days</span>
+    <h2>Milestones and when to stop</h2>
+    <div class="tbl"><table>
+      <tr><th>By</th><th>Milestone</th></tr>
+      <tr><td>Week 4</td><td>40 brands contacted, 3+ calls held</td></tr>
+      <tr><td>Week 8</td><td>First paid Founding Sprint</td></tr>
+      <tr><td>Month 3</td><td>3 founding clients, first case study written</td></tr>
+      <tr><td>Month 6</td><td><strong>Kill switch:</strong> fewer than 3 clients paying £3k+ a month, or fewer than 1 in 3 sprints beating the client's current ads, means stop or pivot</td></tr>
+      <tr><td>After</td><td>Standard prices; hire the first contractor before client 5</td></tr>
+    </table></div>
+  </section>
+
+  <section id="files">
+    <span class="eyebrow">Where everything lives</span>
+    <h2>Files in the repo</h2>
+    <div class="tbl"><table>
+      <tr><th>Path</th><th>What</th></tr>
+      <tr><td class="cmd">agency/</td><td>Offer, playbook, templates, offer sheet, this manual</td></tr>
+      <tr><td class="cmd">agency/private/</td><td>Your real pipeline and client folders (never committed)</td></tr>
+      <tr><td class="cmd">AGENTS.md</td><td>The workflow every AI agent follows in this repo</td></tr>
+      <tr><td class="cmd">knowledge/learnings.md</td><td>What worked and failed; grows after every review</td></tr>
+      <tr><td class="cmd">reports/</td><td>The deep-research report behind this direction</td></tr>
+      <tr><td class="cmd">docs/roadmap.md</td><td>Decision, phases and the 90-day plan</td></tr>
+      <tr><td class="cmd">projects/ · cast/ · src/</td><td>Video projects, digital characters, the pipeline code</td></tr>
+    </table></div>
+  </section>
+</div>

@@ -1,5 +1,7 @@
 # Agency: start here
 
+Full operating manual (read on your phone): https://claude.ai/artifact/RgrT7fcRVn7LooZ7a6US6P (source `manual.html`).
+
 A creative testing service for UK DTC brands, built on this repo's AI video pipeline.
 Evidence for the direction: `reports/AI video agency path to 1M.md`. Roadmap: `docs/roadmap.md`.
 
