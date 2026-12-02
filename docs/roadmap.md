@@ -3,10 +3,42 @@
 Bovnara-Clips is the production engine behind two revenue tracks. Track A pays first;
 Track B compounds slowly and doubles as a portfolio.
 
-## Decision (2026-12-01)
-Locked: **Track A, agency video ads**, built on this pipeline, with a reusable cast of
-digital characters (including the owner's twin) and product-accurate shots. Track B
-(faceless YouTube) reuses the same cast and engine later.
+## Decision (2026-12-02, revised after deep research)
+Evidence: `reports/AI video agency path to 1M.md`.
+
+**Sell outcomes, not AI videos.** The pipeline is a cost advantage, not the product:
+tools cost $1-11 per video and Meta/TikTok give basic generation away free. The offer is a
+**creative testing service** for UK DTC brands spending £20k-150k/month on Meta and TikTok,
+in one or two halal-compatible verticals: concepts and hooks, AI-plus-human creative,
+product-accurate shots from the client's real photos, UK compliance included, judged on
+the client's cost per acquisition.
+
+| Offer | Price |
+|---|---|
+| Paid test sprint | £3-3.5k |
+| Core retainer | £5k/month |
+| Scale retainer | £8k/month |
+| Optional | fixed bonus per winning ad (defined in advance) |
+
+Path to ~£800k: about 12 clients at ~£5.5k/month, founder + 2-3 contractors. Realistic year
+one: £150-300k. £800k is a year 2-3 target. Faceless YouTube is parked (well under 1% odds,
+templated-AI crackdown, 8,000 watch hours for new channels from Feb 2027).
+
+Rules from the evidence:
+- AI people are never presented as customers (UK DMCC fake-review ban, fines up to 10% of
+  turnover). The owner's twin is used, labelled as AI, for the agency's own marketing.
+- Turn away interest-based lending, BNPL, alcohol and gambling clients. Fees for work are
+  not riba; keep any bonus fixed and defined; no interest-bearing debt. Confirm contract
+  terms with a scholar.
+- Kill switch: by month six, fewer than 3 clients paying £3k+/month, or fewer than 1 in 3
+  sprints beating the client's existing ads, means stop or pivot.
+
+## Next 90 days
+1. List 100 UK brands in the chosen vertical that visibly run Meta/TikTok ads.
+2. Run 3 discounted paid sprints; publish CPA results against each client's existing ads.
+3. Write the compliance pack and consent templates (including the owner's twin).
+4. Open two client channels beyond referrals: founder-led content and targeted outbound.
+5. Hire the first contractor before client five.
 
 ## Positioning
 

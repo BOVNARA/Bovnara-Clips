@@ -18,5 +18,8 @@ No secrets here.
 - 2026-12-01: locked Track A (agency video ads). Added the cast (`cast/`): owner twin
   `me` plus synthetic presenters nadia, marcus, leo; reference and image modes on fal
   Seedance 2.5 Flash; consent guard; real photos git-ignored because the repo is public.
+- 2026-12-02: deep research (`reports/AI video agency path to 1M.md`). Repositioned from
+  "AI video agency" to a creative testing service sold on client CPA; faceless YouTube
+  parked; twin limited to the agency's own labelled marketing.
 - Not done yet: a real paid generation, image-to-video keyframes for character
   consistency, captions, voiceover, 1080p finalization, Render deploy.

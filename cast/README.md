@@ -28,6 +28,8 @@ Photos in `refs/private/` stay on the machine where you put them. This container
 between sessions, so keep the originals on your own computer and copy them in when needed.
 
 ## Rules
+- The owner's twin (`me`) is for the agency's own marketing, labelled as AI. Never use any
+  AI person as a customer or testimonial in client ads (UK DMCC Act fake-review ban).
 - Never put a real person in the cast without their recorded consent.
 - Never present a synthetic person as a real customer or testimonial.
 - Follow each platform's AI-disclosure rules for realistic AI people.
