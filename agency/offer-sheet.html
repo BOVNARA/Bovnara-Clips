@@ -1,0 +1,179 @@
+<title>Creative Testing Sprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single column read like a test plan; the Ad Library score card is the signature element. */
+:root {
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --ink: #12302c;
+  --muted: #546864;
+  --line: #d5dedb;
+  --accent: #0f6b5c;
+  --accent-soft: #dcefe9;
+  --win: #1f7a45;
+  --lose: #b3412f;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1816; --surface: #15221f; --ink: #e6efec; --muted: #9db2ad; --line: #2a3a36;
+    --accent: #5cc4ae; --accent-soft: #1b3530; --win: #6fcf97; --lose: #f08a76; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1816; --surface: #15221f; --ink: #e6efec; --muted: #9db2ad; --line: #2a3a36;
+  --accent: #5cc4ae; --accent-soft: #1b3530; --win: #6fcf97; --lose: #f08a76; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.4rem, 3.5vw, 1.9rem); font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 1.15rem; color: var(--muted); }
+section { display: grid; gap: 20px; }
+.hero { display: grid; gap: 18px; }
+.hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: start; }
+.hero-grid > * { min-width: 0; }
+
+/* Score card: how a competitor ad is read in the Ad Library */
+.scorecard { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 12px; font-family: var(--mono); font-size: 0.82rem; }
+.scorecard .head { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); }
+.row { display: grid; grid-template-columns: 9.5rem 1fr 2.2rem; gap: 10px; align-items: center; }
+.bar { height: 8px; background: var(--accent-soft); border-radius: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.total { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 10px; font-weight: 500; color: var(--ink); }
+.note { font-family: var(--body); font-size: 0.78rem; color: var(--muted); }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.steps li { display: grid; gap: 6px; align-content: start; border-top: 2px solid var(--accent); padding-top: 12px; min-width: 0; }
+.steps li::before { counter-increment: s; content: "Day " attr(data-day); font-family: var(--mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
+.steps p { font-size: 0.95rem; color: var(--muted); }
+
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.plan.lead { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.price { font-family: var(--display); font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.price small { font-family: var(--body); font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+.was { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.plan ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; font-size: 0.95rem; }
+.tag { justify-self: start; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent); padding: 3px 8px; border-radius: 4px; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.split > * { min-width: 0; display: grid; gap: 10px; align-content: start; }
+.list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.list li { padding-left: 1.4rem; position: relative; }
+.list.yes li::before { content: "✓"; position: absolute; left: 0; color: var(--win); font-weight: 600; }
+.list.no li::before { content: "✕"; position: absolute; left: 0; color: var(--lose); font-weight: 600; }
+
+.cta { background: var(--ink); color: var(--bg); border-radius: 12px; padding: 28px 24px; display: grid; gap: 12px; }
+.cta p { color: color-mix(in srgb, var(--bg) 80%, transparent); }
+.cta h2 { color: var(--bg); }
+footer { font-size: 0.82rem; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .hero-grid, .split { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .plans { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 8rem 1fr 2rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar i { transform-origin: left; animation: grow 0.9s ease-out both; }
+  @keyframes grow { from { transform: scaleX(0.2); } to { transform: scaleX(1); } }
+}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Creative testing for UK DTC brands on Meta &amp; TikTok</span>
+    <div class="hero-grid">
+      <div class="hero" style="gap:16px">
+        <h1>Find what's already winning in your category. Make more of it. Keep what beats your ads.</h1>
+        <p class="lede">A two-week sprint that turns your competitors' longest-running ads into new concepts in your brand, made from your real product photos, and tested against your current best.</p>
+      </div>
+      <figure class="scorecard" aria-label="Example of how a competitor ad is scored">
+        <div class="head"><span>Competitor ad · UK · Meta</span><span>example</span></div>
+        <div class="row"><span>Longevity (74 days)</span><div class="bar"><i style="width:100%"></i></div><span>5/5</span></div>
+        <div class="row"><span>Variations (6)</span><div class="bar"><i style="width:100%"></i></div><span>5/5</span></div>
+        <div class="row"><span>Recent refresh</span><div class="bar"><i style="width:60%"></i></div><span>3/5</span></div>
+        <div class="row"><span>Placements (3)</span><div class="bar"><i style="width:100%"></i></div><span>5/5</span></div>
+        <div class="row"><span>Countries (2)</span><div class="bar"><i style="width:60%"></i></div><span>3/5</span></div>
+        <div class="total"><span>Signal score</span><span>21/25</span></div>
+        <figcaption class="note">Advertisers keep paying for ads that work, so how long an ad runs is the strongest public signal. Scores are proxies from the public Ad Library, not spend or sales data.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section>
+    <span class="eyebrow">How a sprint runs</span>
+    <h2>Two weeks, one clear answer</h2>
+    <ol class="steps">
+      <li data-day="1-3"><h3>Research</h3><p>We score the ads running longest in your category and find the patterns you aren't using.</p></li>
+      <li data-day="4-7"><h3>Make</h3><p>4 distinct concepts, built from your real product photos. Every ad checked for product accuracy and UK ad rules.</p></li>
+      <li data-day="8-14"><h3>Test</h3><p>8-12 ads in 1:1, 4:5 and 9:16 run alongside your current ads.</p></li>
+      <li data-day="15"><h3>Keep</h3><p>Cost per purchase and CTR against your best existing ad. Keep the winners, retire the rest.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="eyebrow">Packages</span>
+    <h2>Start with one sprint</h2>
+    <div class="plans">
+      <article class="plan lead">
+        <span class="tag">Founding · 3 places</span>
+        <h3>Creative Sprint</h3>
+        <div class="price">£1,250 <small>one-off</small></div>
+        <div class="was">Standard £3,000</div>
+        <ul><li>Competitor teardown</li><li>4 concepts, 8-12 ads</li><li>3 sizes with copy</li><li>Results vs your current ads</li></ul>
+      </article>
+      <article class="plan">
+        <span class="tag">Monthly</span>
+        <h3>Core</h3>
+        <div class="price">£2,500 <small>/month founding</small></div>
+        <div class="was">Standard £5,000/month · 3-month minimum</div>
+        <ul><li>Teardown refreshed monthly</li><li>8 concepts, ~20 ads a month</li><li>Fortnightly keep / kill notes</li></ul>
+      </article>
+      <article class="plan">
+        <span class="tag">Monthly</span>
+        <h3>Scale</h3>
+        <div class="price">£8,000 <small>/month</small></div>
+        <div class="was">After the first case study</div>
+        <ul><li>12+ concepts, 30+ ads a month</li><li>TikTok-native cuts</li><li>Weekly reporting</li></ul>
+      </article>
+    </div>
+    <p class="note">Founding prices are for the first three brands, in exchange for permission to publish anonymised results. 50% to start, 50% on delivery. You own every delivered ad once paid.</p>
+  </section>
+
+  <section class="split">
+    <div>
+      <span class="eyebrow">Good fit</span>
+      <ul class="list yes">
+        <li>UK brand selling physical products online</li>
+        <li>10+ ads live on Meta, spending around £10k+ a month on paid social</li>
+        <li>Real product photos and a brand you're proud of</li>
+        <li>Willing to share ad-level results so we can judge honestly</li>
+      </ul>
+    </div>
+    <div>
+      <span class="eyebrow">What we never do</span>
+      <ul class="list no">
+        <li>Fake reviews, or AI people presented as your customers</li>
+        <li>Invent your product: shots come from your real photos</li>
+        <li>Copy competitors' logos, words or footage</li>
+        <li>Promise results. We promise a disciplined test and honest numbers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Want to see it on your category first?</h2>
+    <p>Reply to the message this link came in. You'll get a scored teardown of your category and three spec concepts in your brand before any commitment.</p>
+  </section>
+
+  <footer>Spec concepts are made for discussion only and are never published without written permission. We don't work with alcohol, gambling, adult or interest-based lending brands.</footer>
+</div>

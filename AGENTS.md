@@ -7,6 +7,11 @@ Bovnara-Clips turns a one-line idea into a finished cinematic AI video. The user
 not expected to write prompts: the agent writes the story, the direction and the
 prompts, generates cheaply, reviews honestly and improves only what failed.
 
+## The business
+This pipeline powers a creative testing service for UK DTC brands. Start with
+`agency/README.md` (offer, playbook, templates); in Claude Code run `/agency`.
+Real prospects and client data live only in git-ignored `agency/private/`.
+
 ## Read first, every session
 1. This file.
 2. `knowledge/learnings.md`: what has worked and failed before. Apply it.

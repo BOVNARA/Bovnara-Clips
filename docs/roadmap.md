@@ -33,6 +33,10 @@ Rules from the evidence:
 - Kill switch: by month six, fewer than 3 clients paying £3k+/month, or fewer than 1 in 3
   sprints beating the client's existing ads, means stop or pivot.
 
+Sales system: `agency/` (offer, playbook, templates, offer sheet) and the `/agency` command.
+Founding prices (first 3 brands): Sprint £1,250, Core £2,500/month; standard prices above
+start after the first case study.
+
 ## Next 90 days
 1. List 100 UK brands in the chosen vertical that visibly run Meta/TikTok ads.
 2. Run 3 discounted paid sprints; publish CPA results against each client's existing ads.
