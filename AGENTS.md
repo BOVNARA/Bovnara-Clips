@@ -54,7 +54,16 @@ Each stage writes a file in `projects/<slug>/`.
    `--shots a,b --yes`. Max 3 passes, or stop when a pass doesn't raise the score.
 10. **Learn**: add what you learned to `knowledge/learnings.md` (model, what failed, the fix
     that worked). This is how the system improves with every project.
-11. **Finish**: `npm run clip -- stitch <slug>` joins the latest render of every shot.
+11. **Final quality**: set `"resolution": "720p"`, re-render approved shots
+    (`generate --shots ... --yes`), then `npm run clip -- upscale <slug> --to 1080p --yes`
+    (`--to 4k --tier pro` for hero shots). This is ~70% cheaper than native 1080p.
+    Costs and reasoning: `docs/production-plan.md`.
+12. **Finish**: `npm run clip -- stitch <slug>` joins the latest render of every shot;
+    `stitch <slug> --final` joins the upscaled versions into `<slug>.<res>.mp4`.
+
+Starter prompt packs: `npm run clip -- new <slug> --from longform-explainer | shortform-reel |
+niche-modest-fashion-ramadan` (`templates/library/`). Each shot has a `beat`: its job for the
+viewer (hook, pattern interrupt, payoff), shown in `compiled.md`.
 
 ## Guardrails
 - Estimate before every paid call. Never exceed the project's `budget_usd`. Never pass

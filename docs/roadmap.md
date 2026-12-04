@@ -77,7 +77,10 @@ Pairs with `/anthropic-skills:ad-creative-studio` (teardown, create, refine) for
 - [ ] Outreach sample: 3 video concepts for one prospect from a teardown, labelled as
       spec work.
 
+Production plan with resolution costs, templates and handoff: `docs/production-plan.md`.
+
 ## Phase 2: finishing
+- [x] Finalize step: `upscale` (1080p/2K/4K via ByteDance on fal) and `stitch --final`.
 - [ ] Voiceover (Piper, free and local; ElevenLabs for premium).
 - [ ] Word-timed captions (Whisper, free), burned in.
 - [ ] Music bed and loudness normalization.

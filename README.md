@@ -22,13 +22,15 @@ Needs Node 18+ and `ffmpeg`. Keys go in `.env.local` (or `~/.supercmo/.env`), ne
 ## Commands
 
 ```bash
-npm run clip -- new <slug>                       # create projects/<slug>/
+npm run clip -- new <slug> [--from <template>]   # create projects/<slug>/ (templates/library)
 npm run clip -- compile <slug>                   # build + check prompts -> compiled.md
 npm run clip -- estimate <slug>                  # cost of the next run, nothing generated
 npm run clip -- generate <slug>                  # dry run for paid providers
 npm run clip -- generate <slug> --yes            # generate missing shots
 npm run clip -- generate <slug> --shots a,b --yes  # regenerate only these shots
 npm run clip -- frames <slug>                    # contact sheets for review
+npm run clip -- upscale <slug> --to 1080p --yes  # final quality: 1080p, 2k or 4k (--tier pro)
+npm run clip -- stitch <slug> --final            # join upscaled shots -> <slug>.<res>.mp4
 npm run clip -- stitch <slug>                    # join shots into <slug>.mp4
 npm run clip -- status <slug>                    # per-shot status and spend
 npm run clip -- cast list                        # digital characters (see cast/README.md)

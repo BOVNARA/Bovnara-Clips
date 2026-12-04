@@ -9,6 +9,7 @@ import { resolveShotMedia, modelFor, type ShotMedia } from "./media.js";
 import { castDir, castRefs, listCast, loadCast, castBlockers } from "./cast.js";
 import { getGenerator } from "./providers/index.js";
 import { compileShot, lintShot } from "./compile.js";
+import { estimateUpscale, upscaleClip, type UpscaleTarget, type UpscaleTier } from "./upscale.js";
 
 // Keys load from the project file first, then the SuperCMO file. Values are never printed.
 loadEnv({ path: ".env.local", quiet: true });
@@ -66,14 +67,22 @@ function flag(args: string[], name: string): string | undefined {
 
 // ---------- commands ----------
 
-function cmdNew(slug: string) {
+function cmdNew(slug: string, args: string[] = []) {
   const dir = projectDir(slug);
   if (fs.existsSync(dir)) die(`projects/${slug} already exists.`);
+  const from = flag(args, "from");
+  const libFile = from ? path.join(TEMPLATES, "library", `${from}.json`) : undefined;
+  if (libFile && !fs.existsSync(libFile)) {
+    die(`No template "${from}". Available: ${fs.readdirSync(path.join(TEMPLATES, "library")).map((f) => f.replace(/\.json$/, "")).join(", ")}`);
+  }
   fs.mkdirSync(path.join(dir, "renders"), { recursive: true });
+  fs.mkdirSync(path.join(dir, "assets"), { recursive: true });
   for (const name of fs.readdirSync(TEMPLATES)) {
+    if (name === "library") continue;
     const text = fs.readFileSync(path.join(TEMPLATES, name), "utf8").replaceAll("{{slug}}", slug);
     fs.writeFileSync(path.join(dir, name), text);
   }
+  if (libFile) fs.writeFileSync(path.join(dir, "prompts.json"), fs.readFileSync(libFile, "utf8").replaceAll("{{slug}}", slug));
   console.log(`Created projects/${slug}/ with: ${fs.readdirSync(dir).join(", ")}`);
 }
 
@@ -239,6 +248,7 @@ function cmdCompile(slug: string) {
     md.push(`## ${shot.id} (${shot.duration}s, ${media.mode} mode)`, "");
     if (media.startImage) md.push(`First frame: \`${path.relative(dir, media.startImage)}\``, "");
     if (media.refs.length) md.push(`References: ${media.refs.map((r, i) => `@Image${i + 1} ${r.label}`).join(", ")}`, "");
+    if (shot.beat) md.push(`**Beat:** ${shot.beat}`, "");
     if (shot.scene) md.push("**Scene**", "", `> ${shot.scene.trim().replace(/\n/g, "\n> ")}`, "");
     md.push(`**Prompt sent to the model** (${words} words)`, "", "```text", prompt, "```", "");
     if (issues.length) md.push("**Checks**", "", ...issues.map((i) => `- ${i.level}: ${i.message}`), "");
@@ -250,6 +260,54 @@ function cmdCompile(slug: string) {
   if (errors) process.exitCode = 1;
 }
 
+async function cmdUpscale(slug: string, args: string[]) {
+  const dir = projectDir(slug);
+  const pack = loadPack(dir);
+  const results = loadResults(dir);
+  const target = (flag(args, "to") ?? "1080p") as UpscaleTarget;
+  const tier = (flag(args, "tier") ?? "standard") as UpscaleTier;
+  if (!["1080p", "2k", "4k"].includes(target)) die("--to must be 1080p, 2k or 4k");
+  if (!["standard", "pro"].includes(tier)) die("--tier must be standard or pro");
+  const only = flag(args, "shots")?.split(",");
+
+  const todo = pack.shots.filter((s) => {
+    if (only && !only.includes(s.id)) return false;
+    const run = latest(results, s.id);
+    return run?.status === "completed" && !!run.file && (!!only || run.upscaled?.resolution !== target);
+  });
+  const skipped = pack.shots.filter((s) => (!only || only.includes(s.id)) && latest(results, s.id)?.status !== "completed");
+  if (skipped.length) console.log(`No completed render yet (skipped): ${skipped.map((s) => s.id).join(", ")}`);
+  if (!todo.length) return console.log("Nothing to upscale.");
+
+  const rows = todo.map((s) => ({ shot: s, cost: estimateUpscale(s.duration, tier, pack.provider) }));
+  const total = rows.reduce((a, r) => a + r.cost, 0);
+  console.log(`Upscale to ${target} (${tier}) with ${pack.provider === "mock" ? "ffmpeg (mock, free)" : "ByteDance upscaler on fal"}`);
+  for (const { shot, cost } of rows) console.log(`  ${shot.id.padEnd(20)} ${String(shot.duration).padStart(2)}s  ~${usd(cost)}`);
+  console.log(`This run:      ~${usd(total)}\nAlready spent: ~${usd(results.spent_estimate_usd)}\nBudget cap:     ${usd(pack.budget_usd)}`);
+  if (results.spent_estimate_usd + total > pack.budget_usd) die("This run would exceed the budget cap.");
+  if (pack.provider !== "mock" && !args.includes("--yes")) return console.log("\nDry run: nothing was submitted. Re-run with --yes to spend this.");
+
+  for (const { shot, cost } of rows) {
+    const run = latest(results, shot.id)!;
+    const src = path.join(dir, run.file!);
+    const out = src.replace(/\.mp4$/, `.${target}.mp4`);
+    console.log(`\n[${shot.id}] upscaling to ${target}...`);
+    const r = await upscaleClip(pack, src, out, target, tier);
+    if (r.status !== "completed") {
+      console.error(`[${shot.id}] failed: ${r.error}. No upscaled file.`);
+      process.exitCode = 2;
+      continue;
+    }
+    results.spent_estimate_usd += cost;
+    run.upscaled = {
+      resolution: target, tier, file: path.relative(dir, r.file!), video_url: r.video_url,
+      request_id: r.request_id, est_cost_usd: cost, at: new Date().toISOString(),
+    };
+    saveResults(dir, results);
+    console.log(`[${shot.id}] completed -> ${path.relative(ROOT, r.file!)}`);
+  }
+}
+
 function hasAudio(file: string): boolean {
   const out = execFileSync("ffprobe", [
     "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", file,
@@ -257,14 +315,25 @@ function hasAudio(file: string): boolean {
   return out.trim().length > 0;
 }
 
-function cmdStitch(slug: string) {
+function cmdStitch(slug: string, args: string[] = []) {
   const dir = projectDir(slug);
   const pack = loadPack(dir);
   const results = loadResults(dir);
-  const { w, h } = frameSize(pack.resolution, pack.aspect_ratio);
+  const final = args.includes("--final");
 
   const missing = pack.shots.filter((s) => latest(results, s.id)?.status !== "completed");
   if (missing.length) die(`These shots have no completed render yet: ${missing.map((s) => s.id).join(", ")}`);
+
+  let res = pack.resolution as string;
+  if (final) {
+    const ups = pack.shots.map((s) => latest(results, s.id)!.upscaled);
+    const notUp = pack.shots.filter((_, i) => !ups[i]).map((s) => s.id);
+    if (notUp.length) die(`--final needs every shot upscaled. Missing: ${notUp.join(", ")}. Run: npm run clip -- upscale ${slug}`);
+    const resSet = new Set(ups.map((u) => u!.resolution));
+    if (resSet.size > 1) die(`Shots are upscaled to different resolutions (${[...resSet].join(", ")}). Upscale them to one.`);
+    res = [...resSet][0];
+  }
+  const { w, h } = frameSize(res, pack.aspect_ratio);
 
   const work = path.join(dir, "renders", ".stitch");
   fs.mkdirSync(work, { recursive: true });
@@ -272,7 +341,8 @@ function cmdStitch(slug: string) {
 
   // Normalize each clip to one size, frame rate and audio format so they join cleanly.
   pack.shots.forEach((shot, i) => {
-    const src = path.join(dir, latest(results, shot.id)!.file!);
+    const run = latest(results, shot.id)!;
+    const src = path.join(dir, final ? run.upscaled!.file : run.file!);
     const part = path.join(work, `${String(i).padStart(3, "0")}.mp4`);
     const audioIn = hasAudio(src) ? [] : ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"];
     execFileSync("ffmpeg", [
@@ -286,7 +356,7 @@ function cmdStitch(slug: string) {
 
   const list = path.join(work, "list.txt");
   fs.writeFileSync(list, parts.map((p) => `file '${p}'`).join("\n") + "\n");
-  const out = path.join(dir, `${slug}.mp4`);
+  const out = path.join(dir, final ? `${slug}.${res}.mp4` : `${slug}.mp4`);
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", out]);
   fs.rmSync(work, { recursive: true, force: true });
 
@@ -402,14 +472,18 @@ async function cmdCast(sub: string, args: string[]) {
 
 const HELP = `Usage: npm run clip -- <command> <slug> [options]
 
-  new <slug>                      Create projects/<slug>/ from templates
+  new <slug> [--from <template>]  Create projects/<slug>/ (templates/library: longform-explainer,
+                                  shortform-reel, niche-modest-fashion-ramadan)
   compile <slug>                  Build each shot's model prompt, check it, write compiled.md
   estimate <slug> [--shots a,b]   Show the cost of the next run, generating nothing
   generate <slug> [--shots a,b] [--yes]
                                   Generate missing shots (or the listed ones).
                                   Paid providers need --yes; without it, a dry run.
   frames <slug> [--shots a,b]     Write a 4-frame contact sheet per shot to review/
-  stitch <slug>                   Join the latest render of every shot into <slug>.mp4
+  upscale <slug> [--to 1080p|2k|4k] [--tier standard|pro] [--shots a,b] [--yes]
+                                  Upscale approved drafts to final quality (paid needs --yes)
+  stitch <slug> [--final]         Join the latest render of every shot into <slug>.mp4;
+                                  --final uses the upscaled versions -> <slug>.<res>.mp4
   status <slug>                   Show each shot's latest status and spend
 
   cast list                       List digital characters and whether they're ready
@@ -427,12 +501,13 @@ async function main() {
   if (!slug) die(`Missing project slug.\n\n${HELP}`);
 
   switch (cmd) {
-    case "new": return cmdNew(slug);
+    case "new": return cmdNew(slug, rest);
     case "compile": return cmdCompile(slug);
     case "estimate": return cmdEstimate(slug, rest);
     case "generate": return cmdGenerate(slug, rest);
     case "frames": return cmdFrames(slug, rest);
-    case "stitch": return cmdStitch(slug);
+    case "upscale": return cmdUpscale(slug, rest);
+    case "stitch": return cmdStitch(slug, rest);
     case "status": return cmdStatus(slug);
     default: die(`Unknown command "${cmd}".\n\n${HELP}`);
   }

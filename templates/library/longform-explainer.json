@@ -1,0 +1,96 @@
+{
+  "project": "{{slug}}",
+  "provider": "mock",
+  "model": "test-pattern",
+  "aspect_ratio": "16:9",
+  "resolution": "480p",
+  "generate_audio": true,
+  "budget_usd": 25,
+  "characters": {
+    "narrator": "@cast:marcus"
+  },
+  "look": "Documentary grade: warm highlights, teal-tinted shadows, gentle contrast, fine 35mm grain, 2.39:1 feel with soft vignette, natural light motivated by the scene",
+  "shots": [
+    {
+      "id": "cold-open",
+      "duration": 6,
+      "beat": "HOOK 0-6s, curiosity gap: show the most surprising image of the story before any context. No title yet.",
+      "scene": "Dawn over Samarkand. Before we know where we are, we see only this: a dome the colour of deep water, tiled in a geometry so exact it looks impossible for human hands, and a single trader's camel kneeling in its shadow. The question writes itself: who built this, and with whose money?",
+      "framing": "Extreme wide establishing shot",
+      "camera": "slow aerial push-in toward the dome",
+      "action": "first sunlight slides across a turquoise tiled dome as a lone camel kneels in the square below",
+      "setting": "Registan square, Samarkand, empty at dawn",
+      "atmosphere": "thin morning haze, long shadows across the stone",
+      "lens": "a 24mm lens, deep focus",
+      "lighting": "Low golden dawn light from frame left",
+      "sound": "wind, distant call to prayer, a single low drone note"
+    },
+    {
+      "id": "title-sting",
+      "duration": 4,
+      "beat": "PROMISE 6-10s: confirm the payoff the viewer will get. Title text added as overlay later, never generated.",
+      "scene": "A merchant's ledger, centuries old, ink faded to rust. A hand turns one page and the dust lifts into the light like a held breath released.",
+      "framing": "Macro close-up",
+      "camera": "slow rack focus from the page edge to the ink",
+      "action": "an aged hand turns a page of a centuries-old ledger and dust rises into a beam of light",
+      "lens": "a 100mm macro lens",
+      "lighting": "Single hard beam through a window, dark surroundings",
+      "sound": "paper turn, dust settling, strings swell"
+    },
+    {
+      "id": "chapter-route",
+      "duration": 8,
+      "beat": "CHAPTER 1 open: orient the viewer fast; new visual world signals a new chapter (re-hook).",
+      "scene": "The narrator walks the old road out of the city, a man who has read every account of this route and still sounds amazed by it. Behind him, the caravan path vanishes into a heat-shimmered horizon.",
+      "framing": "Medium-wide shot, eye level",
+      "camera": "steady tracking shot leading the narrator backwards",
+      "subject": "narrator",
+      "action": "walks toward camera along an ancient dirt caravan road, speaking calmly",
+      "setting": "Arid plain outside a Central Asian city, mountains on the horizon",
+      "atmosphere": "heat shimmer over the road, dust kicked up behind him",
+      "lens": "a 35mm lens",
+      "lighting": "High afternoon sun softened by thin cloud",
+      "sound": "footsteps on dry earth, wind, his voice close and clear"
+    },
+    {
+      "id": "pattern-interrupt",
+      "duration": 5,
+      "beat": "PATTERN INTERRUPT ~60-90s: abrupt change of scale and pace to reset attention before retention dips.",
+      "scene": "Silence, then a single silk thread pulled taut across the whole frame, so close we see every fibre catching light. It snaps. The sound is the loudest thing in the film so far.",
+      "framing": "Extreme macro close-up",
+      "camera": "locked-off static frame",
+      "action": "a single taut silk thread vibrates and snaps",
+      "lens": "a 100mm macro lens, razor-thin focus",
+      "lighting": "Black background, one hard rim light",
+      "sound": "near silence broken by a sharp snap"
+    },
+    {
+      "id": "chapter-payoff",
+      "duration": 8,
+      "beat": "PAYOFF: deliver the answer promised in the cold open, visually; reward timing lands here.",
+      "scene": "The bazaar at its height: bolts of silk unrolling in waves of colour, coins changing hands, a dozen languages at once. This is where the money came from, and we can see it moving.",
+      "framing": "Wide shot",
+      "camera": "slow crane rising over the market stalls",
+      "action": "traders unroll bright bolts of silk and exchange coins across crowded stalls",
+      "setting": "Covered medieval bazaar, arches and hanging lanterns",
+      "atmosphere": "spice dust hanging in shafts of light",
+      "lens": "a 24mm lens",
+      "lighting": "Shafts of daylight through roof openings, warm interior glow",
+      "sound": "crowd murmur in many languages, coins, cloth"
+    },
+    {
+      "id": "end-screen",
+      "duration": 6,
+      "beat": "END SCREEN: open loop into the next video; leave space for end-screen cards (keep centre-right clear).",
+      "scene": "The narrator stops at the city gate and looks back toward us, as if there is one more thing he hasn't told us yet.",
+      "framing": "Medium close-up, subject frame left",
+      "camera": "slow push-in",
+      "subject": "narrator",
+      "action": "stops at an ancient city gate and turns to look toward camera",
+      "setting": "Tiled city gate at dusk",
+      "lens": "an 85mm lens, shallow depth of field",
+      "lighting": "Blue-hour sky with warm practical lanterns",
+      "sound": "music resolves, wind drops"
+    }
+  ]
+}

@@ -24,6 +24,8 @@ export const Shot = z
     lens: z.string().optional(),
     lighting: z.string().optional(),
     sound: z.string().optional(),
+    /** The shot's job for the viewer (hook, pattern interrupt, payoff...). Shown in compiled.md, not sent. */
+    beat: z.string().optional(),
     /** Extra characters or products whose reference images this shot should use. */
     refs: z.array(z.string()).optional(),
     /** Animate this exact image (path relative to the project) as the first frame. */
@@ -70,6 +72,16 @@ export interface ShotResult {
   est_cost_usd: number;
   prompt: string;
   generated_at: string;
+  /** Final-quality version of this render, made by `upscale`. */
+  upscaled?: {
+    resolution: string;
+    tier: string;
+    file: string;
+    video_url?: string;
+    request_id?: string;
+    est_cost_usd: number;
+    at: string;
+  };
 }
 
 export interface Results {

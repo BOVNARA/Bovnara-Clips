@@ -1,0 +1,79 @@
+{
+  "project": "{{slug}}",
+  "provider": "mock",
+  "model": "test-pattern",
+  "aspect_ratio": "9:16",
+  "resolution": "480p",
+  "generate_audio": true,
+  "budget_usd": 15,
+  "characters": {
+    "host": "@cast:nadia"
+  },
+  "products": {
+    "abaya": {
+      "description": "Replace with the client's exact product: e.g. a floor-length sage-green crepe abaya with pearl buttons at the cuffs",
+      "images": ["assets/abaya-front.jpg", "assets/abaya-detail.jpg"]
+    }
+  },
+  "look": "Soft luxury grade: warm ivory highlights, gentle sage and gold tones, low contrast, creamy skin tones, light film halation, modest and elegant styling throughout",
+  "shots": [
+    {
+      "id": "hook-identity",
+      "duration": 4,
+      "beat": "HOOK 0-2s, identity: the viewer recognises herself (planning Eid outfits during Ramadan). Overlay text goes in the middle band, not top 14% or bottom 20%.",
+      "scene": "Late evening in Ramadan. The house is quiet after iftar; she stands at her wardrobe with the calm smile of someone who already knows what she'll wear on Eid morning.",
+      "framing": "Medium shot, eye level",
+      "camera": "slow push-in",
+      "subject": "host",
+      "refs": ["abaya"],
+      "action": "opens a wardrobe door and smiles, reaching for the abaya",
+      "setting": "Softly lit bedroom with a wooden wardrobe and a lantern on the shelf",
+      "lens": "a 50mm lens, shallow depth of field",
+      "lighting": "Warm lantern practicals and soft window light at dusk",
+      "sound": "quiet room tone, a soft nasheed-free ambient pad"
+    },
+    {
+      "id": "fabric-proof",
+      "duration": 4,
+      "beat": "PROOF: fabric and finish shown, not claimed. Uses the client's real photo as the first frame so the product is exact.",
+      "scene": "Close enough to feel it: the crepe falls in heavy, matte folds and the pearl buttons catch a single point of light.",
+      "framing": "Macro close-up",
+      "camera": "slow dolly across the fabric",
+      "subject": "abaya",
+      "action": "fabric folds sway gently as light glides across the pearl cuff buttons",
+      "start_image": "assets/abaya-detail.jpg",
+      "lens": "a 100mm macro lens",
+      "lighting": "Soft side light revealing texture",
+      "sound": "soft fabric movement"
+    },
+    {
+      "id": "ootd-eid",
+      "duration": 5,
+      "beat": "REWARD / OUTCOME: Eid morning, the outfit in its moment; social context without claiming testimonials.",
+      "scene": "Eid morning. Sunlight on the doorstep, family voices behind her. She steps out in the abaya and turns once, unhurried, completely herself.",
+      "framing": "Full-length shot, slightly low angle",
+      "camera": "slow orbit around her",
+      "subject": "host",
+      "refs": ["abaya"],
+      "action": "steps out of a front door and turns once to show the full length of the abaya",
+      "setting": "Sunlit doorstep of a terraced house, festive lights in the window",
+      "lens": "a 35mm lens",
+      "lighting": "Bright morning sun with soft fill",
+      "sound": "birdsong, distant family laughter"
+    },
+    {
+      "id": "gift-cta",
+      "duration": 4,
+      "beat": "OFFER + CTA: gifting bundle; leave the lower-middle clear for the price and CTA overlay (never generated text).",
+      "scene": "The abaya folded in tissue inside a ribboned box on a table set for Eid, waiting to be given.",
+      "framing": "Top-down overhead shot",
+      "camera": "slow descending crane toward the box",
+      "subject": "abaya",
+      "action": "tissue paper settles around the folded abaya inside an open gift box",
+      "setting": "Table with dates, a teapot and gold ribbon",
+      "lens": "a 35mm lens",
+      "lighting": "Soft daylight from above",
+      "sound": "paper rustle, a gentle chime"
+    }
+  ]
+}

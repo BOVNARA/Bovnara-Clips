@@ -1,0 +1,65 @@
+{
+  "project": "{{slug}}",
+  "provider": "mock",
+  "model": "test-pattern",
+  "aspect_ratio": "9:16",
+  "resolution": "480p",
+  "generate_audio": true,
+  "budget_usd": 10,
+  "characters": {},
+  "look": "High-contrast clean commercial grade, saturated accent colour, crisp blacks, no grain, vertical-first composition with the subject in the centre third",
+  "shots": [
+    {
+      "id": "hook",
+      "duration": 4,
+      "beat": "HOOK 0-2s, pattern interrupt + curiosity: motion in the first frame, the outcome hinted but not shown. Works with sound off.",
+      "scene": "A single drop of black ink falls toward still water. Everything is silent and slow, and the viewer's thumb stops because they already know something is about to happen.",
+      "framing": "Extreme close-up, centred",
+      "camera": "static with a very slow push-in",
+      "action": "one drop of black ink falls in slow motion and touches the surface of clear water",
+      "setting": "Glass tank against a pure white background",
+      "lens": "a 100mm macro lens",
+      "lighting": "Bright even backlight through the water",
+      "sound": "a single resonant drip"
+    },
+    {
+      "id": "build",
+      "duration": 5,
+      "beat": "BUILD 2-7s: escalate the visual; each second must show something new (no dead frames).",
+      "scene": "The ink blooms. Tendrils curl outward like smoke, like galaxies, splitting and folding into shapes that feel alive.",
+      "framing": "Close-up, centred",
+      "camera": "slow orbit around the tank",
+      "action": "black ink blooms into curling tendrils that spread and fold through the water",
+      "setting": "Glass tank against a pure white background",
+      "lens": "a 100mm macro lens",
+      "lighting": "Bright backlight with a blue rim on the tendrils",
+      "sound": "low rising synth"
+    },
+    {
+      "id": "reveal",
+      "duration": 5,
+      "beat": "REWARD 7-12s: the payoff the hook promised; peak visual.",
+      "scene": "Gold pigment pours in from above and the black ink catches it, forming a slowly turning spiral galaxy inside the tank.",
+      "framing": "Medium close-up, centred",
+      "camera": "slow pull-back revealing the whole tank",
+      "action": "gold pigment swirls into the black ink and forms a slowly turning spiral",
+      "setting": "Glass tank against a pure white background",
+      "lens": "a 50mm lens",
+      "lighting": "Bright backlight, warm gold highlights",
+      "sound": "synth resolves into a soft chime"
+    },
+    {
+      "id": "loop",
+      "duration": 4,
+      "beat": "LOOP 12-16s: end on a frame that visually matches the first so the reel replays seamlessly (rewatches lift retention).",
+      "scene": "The spiral settles and the water clears to stillness, ready for the next drop.",
+      "framing": "Extreme close-up, centred",
+      "camera": "slow push-in matching the opening frame",
+      "action": "the swirl fades and the water returns to complete stillness",
+      "setting": "Glass tank against a pure white background",
+      "lens": "a 100mm macro lens",
+      "lighting": "Bright even backlight",
+      "sound": "silence before the drip"
+    }
+  ]
+}

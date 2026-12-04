@@ -108,6 +108,16 @@ Stop after 3 passes or when a pass doesn't raise the score, then report to the u
 Add each lesson to `knowledge/learnings.md` (date, project, model, what failed, what
 fixed it) so the next project starts smarter.
 
+## 8b. Final quality (after the user approves the drafts)
+Set `"resolution": "720p"` and re-render the approved shots, then upscale:
+```bash
+npm run clip -- upscale <slug> --to 1080p            # dry run with cost
+npm run clip -- upscale <slug> --to 1080p --yes
+npm run clip -- upscale <slug> --to 4k --tier pro --shots hero --yes
+npm run clip -- stitch <slug> --final
+```
+Never generate natively at 1080p/4K unless an upscaled shot visibly lacks detail.
+
 ## 9. Finish
 ```bash
 npm run clip -- stitch <slug>

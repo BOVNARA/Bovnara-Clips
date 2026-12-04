@@ -23,7 +23,7 @@ const RATES: Record<string, Rate> = {
   },
 };
 
-const SHORT_SIDE: Record<string, number> = { "480p": 480, "720p": 720, "1080p": 1080 };
+const SHORT_SIDE: Record<string, number> = { "480p": 480, "720p": 720, "1080p": 1080, "2k": 1440, "4k": 2160 };
 
 export function frameSize(resolution: string, aspect: string): { w: number; h: number } {
   const short = SHORT_SIDE[resolution] ?? 720;
