@@ -1,0 +1,69 @@
+{
+  "project": "spec-modest-ramadan",
+  "provider": "fal",
+  "model": "bytedance/seedance-2.5/flash/text-to-video",
+  "aspect_ratio": "9:16",
+  "resolution": "480p",
+  "generate_audio": true,
+  "budget_usd": 6,
+  "characters": {
+    "model": "a woman in her late twenties wearing a floor-length deep emerald crepe abaya with wide sleeves and pearl-stitched cuffs, and a matching emerald chiffon hijab wrapped neatly, minimal gold jewellery, calm composed expression"
+  },
+  "look": "Deep emerald and warm gold against soft stone and dusk blue, gentle warm grade, lifted blacks, fine 35mm film grain, soft halation on highlights, premium fashion film",
+  "shots": [
+    {
+      "id": "hook-swirl",
+      "duration": 4,
+      "scene": "The day's fast is nearly done and the light knows it. She turns, and the sleeve follows a half-beat late, a slow green wave opening through the frame. The crepe has weight; it falls rather than floats, and where the low sun strikes it the emerald goes to gold at the edges, like light through a bottle. For a second the whole screen is fabric and glow, and nothing else.",
+      "framing": "Extreme close-up at eye level",
+      "camera": "slow push-in",
+      "subject": "model",
+      "action": "she turns and her wide emerald sleeve swirls through the frame, the heavy crepe catching the light",
+      "atmosphere": "warm dust motes in the air, the sun glinting along the fabric's edge",
+      "lens": "an 85mm lens, very shallow depth of field",
+      "lighting": "Low golden-hour backlight, sun just out of frame",
+      "sound": "a soft swish of fabric, a single warm oud note"
+    },
+    {
+      "id": "street-walk",
+      "duration": 4,
+      "scene": "Now the whole of her: a quiet Victorian terrace in London, brick gone honey-coloured in the last sun, sash windows lit from inside. She walks without hurry, a woman going home, and the abaya answers every step, the hem lifting and settling around her ankles. The street is empty except for her shadow, long across the pavement. It is elegant without trying.",
+      "framing": "Medium-wide full-figure shot from a low angle",
+      "camera": "steady tracking shot moving alongside her",
+      "subject": "model",
+      "action": "walks unhurried along the pavement, the abaya hem flowing around her ankles with each step",
+      "setting": "A quiet Victorian terraced street in London, honey-coloured brick, sash windows glowing warm",
+      "atmosphere": "her long shadow stretching across the pavement, a light breeze moving the fabric",
+      "lens": "a 35mm lens",
+      "lighting": "Golden-hour side light, long soft shadows",
+      "sound": "light footsteps on pavement, distant city hum, gentle music building"
+    },
+    {
+      "id": "cuff-detail",
+      "duration": 4,
+      "scene": "Closer than any shop window lets you get. Her fingers find the cuff and straighten it, and we see what you pay for: a row of small pearls stitched by hand along the edge, each one holding its own point of light, the crepe's fine grain visible like the skin of a pear. The gesture is small and practised, the moment before stepping out of the cold.",
+      "framing": "Macro close-up of her wrist and hand",
+      "camera": "slow dolly left",
+      "subject": "model",
+      "action": "her fingers straighten the pearl-stitched cuff of her emerald sleeve",
+      "atmosphere": "each small pearl catching a point of warm light, the fine texture of the crepe visible",
+      "lens": "a 100mm macro lens",
+      "lighting": "Warm soft window light from one side",
+      "sound": "a soft rustle of fabric"
+    },
+    {
+      "id": "iftar-door",
+      "duration": 4,
+      "scene": "Blue hour has come down over the street and the doorway ahead is the warmest thing in it: lanterns, a long table glimpsed beyond, the smell of dates and bread you can almost see in the haze of the light. She steps up into the glow and looks back over her shoulder, unposed, as if someone behind her called her name. The emerald goes deep against the gold. Above her, the cool dusk sky is still and empty, waiting for a name.",
+      "framing": "Medium shot with open dusk sky in the top third of the frame",
+      "camera": "slow pull-back",
+      "subject": "model",
+      "action": "she steps into a lantern-lit doorway and glances back over her shoulder",
+      "setting": "The front door of a London terraced house at dusk, brass lanterns glowing, a softly lit hallway beyond",
+      "atmosphere": "warm lantern haze spilling onto the step, deep blue sky above",
+      "lens": "a 35mm lens",
+      "lighting": "Blue-hour ambient light outside, warm lantern glow from the doorway",
+      "sound": "a door creaking softly, faint warm voices inside, the music resolving to one held note"
+    }
+  ]
+}
