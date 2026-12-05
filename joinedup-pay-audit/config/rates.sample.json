@@ -1,0 +1,6 @@
+{"_comment": "SYNTHETIC rate card used only by tests/demo.",
+ "pay_week_start": "Monday", "approval_sla_days": 7, "hours_tolerance": 0.25, "money_tolerance_gbp": 0.05,
+ "rates_gbp": {"Day": 13.00, "Night": 14.00, "Weekend": 13.50, "Overtime": null, "Bank Holiday": null},
+ "multipliers": {"Overtime": 1.5, "Bank Holiday": 2.0},
+ "night_window": ["22:00", "06:00"], "night_hours_threshold": 3, "weekly_overtime_threshold_hours": 40,
+ "bank_holidays": ["2026-12-25", "2026-12-28"]}

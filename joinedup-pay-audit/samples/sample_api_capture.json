@@ -1,0 +1,21 @@
+{"_note": "SYNTHETIC test data, not real. Shape mimics a typical shifts/timesheets API response.",
+ "data": {"shifts": [
+  {"id": "S1001", "startTime": "2026-11-02T06:00:00Z", "endTime": "2026-11-02T14:00:00Z", "site": {"name": "Example Mail Centre"},
+   "type": "Day", "clockIn": "2026-11-02T06:00:00Z", "clockOut": "2026-11-02T14:00:00Z", "breakMins": 30, "hours": 7.5, "rate": 13.00, "grossPay": 97.50, "status": "PAID"},
+  {"id": "S1002", "startTime": "2026-11-03T06:00:00Z", "endTime": "2026-11-03T14:00:00Z", "site": {"name": "Example Mail Centre"},
+   "type": "Day", "clockIn": "2026-11-03T06:00:00Z", "clockOut": "2026-11-03T15:00:00Z", "breakMins": 30, "hours": 7.5, "rate": 13.00, "grossPay": 97.50, "status": "APPROVED"},
+  {"id": "S1003", "startTime": "2026-11-04T22:00:00Z", "endTime": "2026-11-05T06:00:00Z", "site": {"name": "Example Mail Centre"},
+   "type": "Day", "clockIn": "2026-11-04T22:00:00Z", "clockOut": "2026-11-05T06:00:00Z", "breakMins": 30, "hours": 7.5, "rate": 13.00, "grossPay": 97.50, "status": "APPROVED"},
+  {"id": "S1004", "startTime": "2026-11-06T22:00:00Z", "endTime": "2026-11-07T06:00:00Z", "site": {"name": "Example Mail Centre"},
+   "type": "Night", "clockIn": "2026-11-06T22:00:00Z", "clockOut": "2026-11-07T06:00:00Z", "breakMins": 30, "hours": 7.5, "rate": 14.00, "grossPay": 105.00, "status": "PAID"},
+  {"id": "S1005", "startTime": "2026-11-10T06:00:00Z", "endTime": "2026-11-10T14:00:00Z", "site": {"name": "Example Delivery Office"},
+   "type": "Day", "clockIn": "2026-11-10T06:00:00Z", "clockOut": "2026-11-10T14:00:00Z", "breakMins": 30, "hours": 7.5, "rate": 13.00, "grossPay": 90.00, "status": "APPROVED"},
+  {"id": "S1006", "startTime": "2026-11-20T06:00:00Z", "endTime": "2026-11-20T14:00:00Z", "site": {"name": "Example Delivery Office"},
+   "type": "Day", "clockIn": "2026-11-20T06:00:00Z", "clockOut": "2026-11-20T14:00:00Z", "breakMins": 30, "rate": 13.00, "status": "SUBMITTED"},
+  {"id": "S1007", "startTime": "2026-11-22T06:00:00Z", "endTime": "2026-11-22T14:00:00Z", "site": {"name": "Example Delivery Office"},
+   "type": "Day", "breakMins": 30, "rate": 13.00, "status": "BOOKED"},
+  {"id": "S1008", "startTime": "2026-12-08T06:00:00Z", "endTime": "2026-12-08T14:00:00Z", "site": {"name": "Example Mail Centre"},
+   "type": "Day", "breakMins": 30, "rate": 13.00, "status": "BOOKED"},
+  {"id": "S1009", "startTime": "2026-12-28T06:00:00Z", "endTime": "2026-12-28T14:00:00Z", "site": {"name": "Example Mail Centre"},
+   "type": "Day", "breakMins": 30, "rate": 13.00, "status": "BOOKED"}
+ ]}}

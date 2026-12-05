@@ -1,0 +1,5 @@
+# Personal pay data never gets committed
+data/
+output/
+config/rates.json
+*.har
