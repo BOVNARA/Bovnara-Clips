@@ -1,6 +1,8 @@
 # Operating playbook
 
-How the agency runs week to week in 10-20 hours, around shifts. Claude does the research,
+> **DRAFT: Offer A (online/DTC brands).** Not confirmed by the owner. See `DECISIONS.md` before using.
+
+How the agency runs week to week in 10-20 hours a week. Claude does the research,
 drafting and production; you approve, send, take calls and get paid.
 
 Run `/agency` in Claude Code at any time: it reads `agency/private/pipeline.md` and tells you the
@@ -21,12 +23,12 @@ one next action.
 | 9 | Sprint | Teardown, concepts, production in this pipeline, QA | Approve the drop | `/agency sprint <brand>` (uses `direct-video`) |
 | 10 | Report | Compares new ads against existing ones on CPA/CTR | Send, upsell to Core | `/agency report <brand>`, `templates/sprint-report.md` |
 
-## Weekly rhythm (around shifts)
+## Weekly rhythm
 - **Off-day block 1 (90 min): pipeline.** `/agency` → approve 10 new prospects → record 3 Looms → send.
 - **Off-day block 2 (90 min): delivery.** Approve concepts and drops for paying clients.
-- **Before shift (30 min, phone): follow-ups.** Send the drafts Claude prepared.
+- **Short slot (30 min, phone): follow-ups.** Send the drafts Claude prepared.
 - **Weekly (30 min): numbers.** Update `agency/private/pipeline.md`; check the kill switch.
-- Never plan deep work straight after a night shift.
+- Plan deep work only in rested blocks.
 
 ## Targets
 | Metric | Weekly target |

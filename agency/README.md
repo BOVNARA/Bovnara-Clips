@@ -1,9 +1,11 @@
 # Agency: start here
 
+> **DRAFT: Offer A (online/DTC brands).** Not confirmed by the owner. See `DECISIONS.md` before using.
+
 Full operating manual (read on your phone): https://claude.ai/artifact/RgrT7fcRVn7LooZ7a6US6P (source `manual.html`).
 
 A creative testing service for UK DTC brands, built on this repo's AI video pipeline.
-Evidence for the direction: `reports/AI video agency path to 1M.md`. Roadmap: `docs/roadmap.md`.
+Evidence for the direction: `reports/AI video agency path to 1M.md`. Decisions: `DECISIONS.md`.
 
 ## In Claude Code, type
 | Command | What happens |
@@ -21,7 +23,7 @@ Evidence for the direction: `reports/AI video agency path to 1M.md`. Roadmap: `d
 | File | Use |
 |---|---|
 | `offer.md` | Packages, prices, who it's for, what we never do, halal terms |
-| `playbook.md` | The 10-stage pipeline, weekly rhythm around shifts, targets, kill switch |
+| `playbook.md` | The 10-stage pipeline, weekly rhythm, targets, kill switch |
 | `templates/outreach.md` | LinkedIn note, DM/email, Loom script, follow-ups |
 | `templates/discovery-call.md` | Call questions, qualification, close, objections |
 | `templates/proposal.md` | Sprint proposal |

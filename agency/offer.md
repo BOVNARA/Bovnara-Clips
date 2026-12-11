@@ -1,5 +1,7 @@
 # The offer
 
+> **DRAFT: Offer A (online/DTC brands).** Not confirmed by the owner. See `DECISIONS.md` before using.
+
 > **We find what's winning in your category, make more of it in your brand, and test it
 > against your current ads. You keep what beats them.**
 

@@ -7,13 +7,15 @@ Bovnara-Clips turns a one-line idea into a finished cinematic AI video. The user
 not expected to write prompts: the agent writes the story, the direction and the
 prompts, generates cheaply, reviews honestly and improves only what failed.
 
-## The business
-This pipeline powers a creative testing service for UK DTC brands. Start with
-`agency/README.md` (offer, playbook, templates); in Claude Code run `/agency`.
+## Source of truth
+**`DECISIONS.md` decides everything** about direction, niche, offer and price: Confirmed
+(owner said it), Proposed (awaiting the owner), Dropped (never bring back unasked). If any file,
+skill or chat disagrees with it, `DECISIONS.md` wins. Only the owner confirms a proposal.
+The offer materials in `agency/` are drafts until `DECISIONS.md` confirms an offer.
 Real prospects and client data live only in git-ignored `agency/private/`.
 
 ## Read first, every session
-1. This file, then `docs/ventures.md` (every avenue, its state and its one blocker).
+1. This file, then `DECISIONS.md`.
 2. `knowledge/learnings.md`: what has worked and failed before. Apply it.
 3. The project's own files in `projects/<slug>/`, if continuing one.
 
@@ -57,7 +59,7 @@ Each stage writes a file in `projects/<slug>/`.
 11. **Final quality**: set `"resolution": "720p"`, re-render approved shots
     (`generate --shots ... --yes`), then `npm run clip -- upscale <slug> --to 1080p --yes`
     (`--to 4k --tier pro` for hero shots). This is ~70% cheaper than native 1080p.
-    Costs and reasoning: `docs/production-plan.md`.
+    Costs and reasoning: `docs/video-production.md`.
 12. **Finish**: `npm run clip -- stitch <slug>` joins the latest render of every shot;
     `stitch <slug> --final` joins the upscaled versions into `<slug>.<res>.mp4`.
 

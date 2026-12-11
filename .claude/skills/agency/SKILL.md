@@ -10,7 +10,9 @@ the repo root. The owner reads on a phone: lead with the result, keep it short, 
 one question and only when blocked. Nothing is sent, published, invoiced or spent without
 the owner's explicit yes.
 
-**Prices and offer come from `agency/offer.md`.** They supersede older prices in the
+**First read `DECISIONS.md`.** If no offer and niche are Confirmed there, do not prospect or
+pitch: reply with "The one decision needed now" from that file and stop. Prices and offer then
+come from `agency/offer.md` (or the confirmed offer's own file). They supersede older prices in the
 account-level `ai-creative-agency-operator` skill. Use the account skills for method:
 `client-acquisition-engine` (targeting, signals, outreach), `ad-research-catalogue`
 (teardown scoring, QA), `direct-video` (production).

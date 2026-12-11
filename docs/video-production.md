@@ -1,13 +1,7 @@
-# Production and growth plan
+# Video production
 
-Cinematic video production for the creative testing agency (`agency/offer.md`), from research
-to delivery and upsell. Written 2026-12-04.
-
-**Assumptions** (change any of them and the plan adjusts):
-- Client type: UK DTC brands on Meta/TikTok (the locked direction, `docs/roadmap.md`).
-- Niche: not chosen yet (the owner decides).
-- Budget ceiling per client sprint: production spend under £100 (~$125) against a £1,250 fee.
-- Provider: fal (funded, key set). Higgsfield is set up in code but its account had no credits.
+How to produce cinematic AI video with this repo's pipeline: costs, workflow, templates,
+retention principles. Business decisions (niche, offer, prices) live in `DECISIONS.md`.
 
 **What is verified vs not:**
 | Claim | Status |
@@ -158,27 +152,11 @@ Steps when ready:
 
 ---
 
-## 6. Client handoff and monetisation
+## 6. Client handoff
 
-**Handoff package** (per drop; template `agency/templates/handoff.md`):
-1. Final renders: 1080p for each placement (1:1, 4:5, 9:16), 4K hero cuts where ordered.
-2. Ad copy per ad: primary text, headline, CTA.
-3. Prompt library: the project's `prompts.json` and `compiled.md`, so variations can be remade.
-4. Usage guide: placements, safe zones, AI-disclosure rules, rights, what not to claim.
-5. Results report and next-step recommendations (keep / iterate / retire).
-
-**Pricing logic** (from `agency/offer.md`):
-| Package | Price | Production cost (est.) | Gross margin before your time |
-|---|---|---|---|
-| Founding Sprint (10-12 ads, ~15 s each, 2 passes) | £1,250 | ~$60-100 | ~93% |
-| Core (~20 ads/month) | £2,500 founding, £5,000 standard | ~$120-200 | ~93-97% |
-| Scale (30+ ads/month) | £8,000 | ~$200-300 | ~97% |
-
-Other revenue lines, later and only with evidence: licensing a client's prompt library for
-ongoing self-serve use (+£300-500/month), 4K hero films as one-off projects, and the agency's
-own content as lead generation (not ad revenue: see the research report on YouTube odds).
-
----
+Use `agency/templates/handoff.md`: final renders per placement, ad copy, the prompt library
+(`prompts.json` + `compiled.md`) for remakes, a usage guide (safe zones, AI disclosure,
+claims) and next-step recommendations. Prices: see `DECISIONS.md`.
 
 ## 7. Skills and tools: what to use, and overlaps
 
@@ -194,11 +172,7 @@ own content as lead generation (not ad revenue: see the research report on YouTu
 | Hosting / batch | Render MCP | Lovable, Framer | Only when unattended runs are needed |
 | Model choice (`/model`) | Opus for strategy and scripts; a faster model for routine batch steps | | Quality where writing matters, speed elsewhere |
 
-## 8. Gaps needing your input
+## 8. Open items
 
-1. **A product URL or photo** for the first real campaign (SuperCMO `planning-campaigns` won't
-   start without one).
-2. **Choose the niche** (none assumed) and **budget ceiling** per sprint.
-3. **Confirm the Render workspace** ("My Workspace") before any deploy; make the repo private first.
-4. **First paid test** (~$1.75 demo or ~$9 for one 30 s ad) to verify the cost formulas.
-5. Portraits for `nadia`, `marcus`, `leo` (~$1 each budgeted) for templates that use them.
+See "The one decision needed now" in `DECISIONS.md`. Technical: verify the token-cost
+formula and the upscaler price on the first paid run.

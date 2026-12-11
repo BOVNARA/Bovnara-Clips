@@ -1,3 +1,5 @@
+> **Superseded.** Kept for history only. Current decisions: `DECISIONS.md`.
+
 # Project log
 
 Decisions and history, so any person or agent can pick up where the last one stopped.

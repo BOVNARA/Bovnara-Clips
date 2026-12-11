@@ -3,9 +3,8 @@
 @AGENTS.md
 
 ## Claude-specific
-- `/agency` (`.claude/skills/agency/SKILL.md`) runs the business: next action, prospects,
-  pitches, sprints, reports. Offer sheet published at https://claude.ai/artifact/BWiULDRKERuXWPxVYMzoyc
-  (source `agency/offer-sheet.html`).
+- `/agency` (`.claude/skills/agency/SKILL.md`) runs the business once `DECISIONS.md` confirms
+  an offer. Until then it only proposes. The published offer sheet and manual are drafts.
 - The `direct-video` skill (`.claude/skills/direct-video/SKILL.md`) runs the pipeline
   step by step. Use it whenever the user gives an idea or wants a video made or improved.
 - SuperCMO skills (`writing-video-prompts`, `writing-video-scripts`,
