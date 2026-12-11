@@ -32,3 +32,8 @@ agency has 2 paying clients. A new idea must say what it displaces before any wo
 - 2026-12-02: direction locked to the agency (deep research).
 - 2026-12-11: every open session was blocked waiting on a decision. Consolidated here; the
   agency is the only project that gets new building time until it has 2 paying clients.
+- 2026-12-11: rewrote the five account-level agency skills (operator v2.4, client acquisition
+  v1.3, research catalogue v1.1, brand revamp v1.1, trend intelligence v1.1) with Operating
+  principles: the owner decides direction, no assumed niche or price, evidence labels,
+  confirmed-only decisions. Private copies in `agency/private/account-skills/` (not committed:
+  they hold personal details). The owner uploads them in claude.ai to replace the old ones.

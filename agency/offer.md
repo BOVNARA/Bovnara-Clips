@@ -18,6 +18,9 @@ Evidence behind this offer: `reports/AI video agency path to 1M.md`.
 
 ## Packages
 
+> **Prices are proposed, not confirmed.** They come from the Dec 2026 research. Confirm or
+> change them before quoting any prospect.
+
 | | Creative Sprint | Core | Scale |
 |---|---|---|---|
 | What | One 2-week test | Monthly testing programme | Higher volume + more platforms |
