@@ -473,7 +473,7 @@ async function cmdCast(sub: string, args: string[]) {
 const HELP = `Usage: npm run clip -- <command> <slug> [options]
 
   new <slug> [--from <template>]  Create projects/<slug>/ (templates/library: longform-explainer,
-                                  shortform-reel, niche-modest-fashion-ramadan)
+                                  shortform-reel, product-ad)
   compile <slug>                  Build each shot's model prompt, check it, write compiled.md
   estimate <slug> [--shots a,b]   Show the cost of the next run, generating nothing
   generate <slug> [--shots a,b] [--yes]

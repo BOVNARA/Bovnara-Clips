@@ -37,7 +37,7 @@ Never claim results you don't have. Send to founders, Directors or Heads of Grow
 ## Follow-ups
 - **Day 3:** "Quick nudge on the {{brand}} concepts. Happy to send the full teardown (10 ads, scored) either way."
 - **Day 7:** Send one new insight: "{{competitor}} just launched {{n}} new versions of {{pattern}}. They're doubling down."
-- **Day 14 (last):** "I'll close this off. If creative testing comes up for Ramadan/Eid or Q2, I'm here."
+- **Day 14 (last):** "I'll close this off. If creative testing comes up before your next launch or seasonal peak, I'm here."
 
 ## Rules
 - Spec concepts go only to that brand, never published without written permission.

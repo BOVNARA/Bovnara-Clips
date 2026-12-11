@@ -9,7 +9,7 @@ Send within 24 hours of payment. Claude creates `agency/private/clients/<brand>/
 3. Claims you can substantiate (reviews count, awards, materials, certifications).
 4. Claims you never want made.
 5. Brands you admire (inside or outside your category) and ads you dislike.
-6. Upcoming dates: launches, sales, Ramadan/Eid, Christmas.
+6. Upcoming dates: launches, sales, seasonal peaks.
 7. Target cost per purchase and current average.
 
 ## Assets checklist

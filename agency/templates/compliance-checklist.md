@@ -21,4 +21,4 @@
 **Rights and values**
 - [ ] Generation provider's plan allows commercial use
 - [ ] Any real person shown has written consent (see consent-likeness.md)
-- [ ] Nothing immodest or haram by the owner's standards
+- [ ] Nothing the owner considers haram

@@ -62,10 +62,14 @@ Each stage writes a file in `projects/<slug>/`.
     `stitch <slug> --final` joins the upscaled versions into `<slug>.<res>.mp4`.
 
 Starter prompt packs: `npm run clip -- new <slug> --from longform-explainer | shortform-reel |
-niche-modest-fashion-ramadan` (`templates/library/`). Each shot has a `beat`: its job for the
+product-ad` (`templates/library/`). Each shot has a `beat`: its job for the
 viewer (hook, pattern interrupt, payoff), shown in `compiled.md`.
 
 ## Guardrails
+- **The owner has not chosen a niche.** Never assume one or default to one; ask, or present
+  options with evidence and let the owner pick. Account-level skills (e.g.
+  `client-acquisition-engine`, `ad-research-catalogue`) name "modest fashion" as a lead niche:
+  that is **not** the owner's decision. Ignore it unless the owner confirms it.
 - Estimate before every paid call. Never exceed the project's `budget_usd`. Never pass
   `--yes` without the user's approval of that estimate.
 - Never request, print, log or commit API keys. Keys live in `.env.local` or

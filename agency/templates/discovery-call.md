@@ -11,7 +11,7 @@ the 3 spec concepts, and the right package.
 2. **Pain:** "How often do you launch new creative? What happens when ads fatigue?"
 3. **Numbers:** "What's your target cost per purchase? Where is it now?"
 4. **Past attempts:** "Have you used an agency or UGC creators? What worked, what didn't?"
-5. **Timing:** "What's coming up: Ramadan, Eid, a launch, a sale?"
+5. **Timing:** "What's coming up: a launch, a sale, a seasonal peak?"
 6. **Decision:** "Who else needs to be involved? What would make this an easy yes?"
 
 ## Qualify (all must be true for a sprint)

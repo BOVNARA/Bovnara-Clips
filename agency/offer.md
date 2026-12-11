@@ -4,22 +4,10 @@
 > against your current ads. You keep what beats them.**
 
 Creative testing for UK direct-to-consumer brands already running Meta (and TikTok) ads.
-Lead vertical: **modest fashion** (Ramadan 2027 starts around 8 February; brands plan
-creative from December). Second vertical to test later: pet, gifting or home.
+Niche: **not chosen yet.** The owner picks it; one niche at a time, chosen on evidence
+(brands with 10+ active UK ads, stale creative, fit with the owner's values).
 
 Evidence behind this offer: `reports/AI video agency path to 1M.md`.
-
-## Lead offer now: the Ramadan Ready Sprint (modest fashion, UK)
-Ramadan 2027 is expected to begin around 8 February. Brands that test new creative in
-January go into Ramadan knowing which ads work; brands that start in February are guessing.
-
-- **What:** the Creative Sprint, aimed at Ramadan and Eid buying: occasion hooks, fabric proof
-  from real product photos, outfit-of-the-day and gifting-bundle concepts.
-- **Deadline:** start by **2 January**, ads delivered by **16 January**, results read by
-  **30 January**: a full test week before Ramadan begins.
-- **Price:** Founding Sprint £1,250 (3 places).
-- **Why you, specifically:** you understand this customer and her calendar first-hand. That is
-  the differentiator; the AI pipeline is only how you deliver it cheaply and fast.
 
 ## Who it's for
 - UK DTC physical-product brands with **10+ active ads** in the UK Meta Ad Library.

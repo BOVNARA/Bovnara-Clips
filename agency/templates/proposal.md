@@ -6,7 +6,7 @@
 ## What we heard
 - {{pain_1}}
 - {{pain_2}}
-- Goal: {{goal, e.g. "lower cost per purchase into Ramadan 2027"}}
+- Goal: {{goal, e.g. "lower cost per purchase before the spring sale"}}
 
 ## The sprint (2 weeks)
 | Day | What happens |

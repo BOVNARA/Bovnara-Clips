@@ -1,0 +1,72 @@
+{
+  "project": "{{slug}}",
+  "provider": "mock",
+  "model": "test-pattern",
+  "aspect_ratio": "9:16",
+  "resolution": "480p",
+  "generate_audio": true,
+  "budget_usd": 15,
+  "characters": {
+    "host": "Replace with a cast member (\"@cast:leo\") or a fixed visual description"
+  },
+  "products": {
+    "product": {
+      "description": "Replace with the client's exact product: material, colour, size, label",
+      "images": ["assets/product-front.jpg", "assets/product-detail.jpg"]
+    }
+  },
+  "look": "Replace with the brand's look: palette, grade, texture (taken from its site and best ads)",
+  "shots": [
+    {
+      "id": "hook",
+      "duration": 4,
+      "beat": "HOOK 0-2s: the buyer recognises her problem or moment. Motion in frame one; works with sound off. Overlay text in the middle band, not the top 14% or bottom 20%.",
+      "scene": "Replace with the moment the buyer feels the problem this product solves, written as prose.",
+      "framing": "Medium shot, eye level",
+      "camera": "slow push-in",
+      "subject": "host",
+      "refs": ["product"],
+      "action": "Replace with one visible action that shows the problem",
+      "lens": "a 50mm lens, shallow depth of field",
+      "lighting": "Soft natural window light"
+    },
+    {
+      "id": "proof",
+      "duration": 4,
+      "beat": "PROOF: show the product's key detail rather than claiming it. Uses the client's real photo as the first frame so the product is exact.",
+      "scene": "Replace with the close look at what makes this product better: texture, mechanism, finish.",
+      "framing": "Macro close-up",
+      "camera": "slow dolly across the product",
+      "subject": "product",
+      "action": "light glides across the product's key detail",
+      "start_image": "assets/product-detail.jpg",
+      "lens": "a 100mm macro lens",
+      "lighting": "Soft side light revealing texture"
+    },
+    {
+      "id": "outcome",
+      "duration": 5,
+      "beat": "REWARD: the product in use, the problem gone. No testimonials or AI 'customers'.",
+      "scene": "Replace with the moment after: the product doing its job in real life.",
+      "framing": "Medium-wide shot",
+      "camera": "slow orbit",
+      "subject": "host",
+      "refs": ["product"],
+      "action": "Replace with one visible action showing the outcome",
+      "lens": "a 35mm lens",
+      "lighting": "Bright natural light"
+    },
+    {
+      "id": "offer-cta",
+      "duration": 4,
+      "beat": "OFFER + CTA: leave the lower-middle clear for the price and call-to-action overlay (never generated text).",
+      "scene": "Replace with the product presented cleanly, ready to buy.",
+      "framing": "Top-down overhead shot",
+      "camera": "slow descending crane toward the product",
+      "subject": "product",
+      "action": "the product settles into a clean, well-lit arrangement",
+      "lens": "a 35mm lens",
+      "lighting": "Soft daylight from above"
+    }
+  ]
+}

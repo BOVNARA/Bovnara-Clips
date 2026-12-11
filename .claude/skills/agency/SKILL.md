@@ -26,8 +26,8 @@ Read `agency/private/pipeline.md`. Reply with:
 2. This week's numbers vs targets in `agency/playbook.md`.
 3. Kill-switch status if month 6 is near.
 
-## `/agency prospect [vertical] [n=10]`
-Default vertical: modest fashion. Follow `client-acquisition-engine` targeting: UK DTC brands,
+## `/agency prospect <niche> [n=10]`
+There is no default niche: if the owner hasn't named one, ask before searching. Follow `client-acquisition-engine` targeting: UK DTC brands,
 10+ active UK ads, 2-50 staff, values fit, not already with a known creative agency.
 Use web search and Firecrawl for candidates; the Ad Library count needs a browser, so mark
 unverified counts as `?`. Add rows to the pipeline with stage `prospect`. Show the list and

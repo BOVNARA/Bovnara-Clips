@@ -5,7 +5,7 @@ to delivery and upsell. Written 2026-12-04.
 
 **Assumptions** (change any of them and the plan adjusts):
 - Client type: UK DTC brands on Meta/TikTok (the locked direction, `docs/roadmap.md`).
-- Lead niche: modest fashion for Ramadan/Eid 2027.
+- Niche: not chosen yet (the owner decides).
 - Budget ceiling per client sprint: production spend under £100 (~$125) against a £1,250 fee.
 - Provider: fal (funded, key set). Higgsfield is set up in code but its account had no credits.
 
@@ -92,26 +92,23 @@ In `templates/library/`. Start a project from one:
 ```bash
 npm run clip -- new <slug> --from longform-explainer
 npm run clip -- new <slug> --from shortform-reel
-npm run clip -- new <slug> --from niche-modest-fashion-ramadan
+npm run clip -- new <slug> --from product-ad
 ```
 
 Each shot carries composition (`framing`), `camera` movement, `lens`, `lighting`, pacing
 (`duration` + `beat`), colour grade (the pack's `look`), the psychological hook (`beat`) and a
-novel-style `scene`. Example shot (from the Ramadan template):
+novel-style `scene`. Example shot (from the long-form template):
 
 ```json
 {
-  "id": "hook-identity",
-  "duration": 4,
-  "beat": "HOOK 0-2s, identity: the viewer recognises herself (planning Eid outfits during Ramadan).",
-  "scene": "Late evening in Ramadan. The house is quiet after iftar; she stands at her wardrobe with the calm smile of someone who already knows what she'll wear on Eid morning.",
-  "framing": "Medium shot, eye level",
-  "camera": "slow push-in",
-  "subject": "host",
-  "refs": ["abaya"],
-  "action": "opens a wardrobe door and smiles, reaching for the abaya",
-  "lens": "a 50mm lens, shallow depth of field",
-  "lighting": "Warm lantern practicals and soft window light at dusk"
+  "id": "cold-open",
+  "duration": 6,
+  "beat": "HOOK 0-6s, curiosity gap: show the most surprising image of the story before any context.",
+  "framing": "Extreme wide establishing shot",
+  "camera": "slow aerial push-in toward the dome",
+  "action": "first sunlight slides across a turquoise tiled dome as a lone camel kneels in the square below",
+  "lens": "a 24mm lens, deep focus",
+  "lighting": "Low golden dawn light from frame left"
 }
 ```
 
@@ -119,7 +116,7 @@ novel-style `scene`. Example shot (from the Ramadan template):
 |---|---|---|---|---|
 | `longform-explainer` | 16:9, ~37 s of hero footage | 6 | Cold-open curiosity gap → promise → chapter → pattern interrupt → payoff → open-loop end screen | Portrait for `marcus` |
 | `shortform-reel` | 9:16, 18 s | 4 | Pattern interrupt → escalate → reward → seamless loop | Nothing (runs as-is) |
-| `niche-modest-fashion-ramadan` | 9:16, 17 s | 4 | Identity → fabric proof (real photo) → Eid outcome → gift offer + CTA | Client's product photos in `assets/` |
+| `product-ad` | 9:16, 17 s | 4 | Problem hook → product proof (real photo) → outcome → offer + CTA | Client's product photos in `assets/` |
 
 Long form note: generate the hero moments only (cold open, interrupts, payoffs). Fill the rest
 with narration, real charts and stock footage; generating 10 minutes would cost ~$186 even via
@@ -201,7 +198,7 @@ own content as lead generation (not ad revenue: see the research report on YouTu
 
 1. **A product URL or photo** for the first real campaign (SuperCMO `planning-campaigns` won't
    start without one).
-2. **Confirm the niche** (modest fashion assumed) and **budget ceiling** per sprint.
+2. **Choose the niche** (none assumed) and **budget ceiling** per sprint.
 3. **Confirm the Render workspace** ("My Workspace") before any deploy; make the repo private first.
 4. **First paid test** (~$1.75 demo or ~$9 for one 30 s ad) to verify the cost formulas.
 5. Portraits for `nadia`, `marcus`, `leo` (~$1 each budgeted) for templates that use them.

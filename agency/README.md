@@ -33,6 +33,6 @@ Evidence for the direction: `reports/AI video agency path to 1M.md`. Roadmap: `d
 
 ## First week
 1. Make the GitHub repo private, rotate your API keys, top up fal (~$10) with a spend cap.
-2. `/agency prospect` → approve 10 modest-fashion brands.
+2. Choose your niche, then `/agency prospect <niche>` → approve 10 brands.
 3. `/agency pitch <best brand>` → record the Loom → send.
 4. Repeat for 9 more brands over the week. Follow-ups on day 3, 7, 14.

@@ -8,7 +8,7 @@ agency has 2 paying clients. A new idea must say what it displaces before any wo
 
 | Venture | State | Where it lives | The one blocker | Next action |
 |---|---|---|---|---|
-| **Creative testing agency** (UK DTC brands, modest fashion first) | **EXECUTE** | This repo: `agency/`, `/agency` | No prospect has been contacted yet | Send the first 10 pitches (see `agency/private/pipeline.md`) |
+| **Creative testing agency** (UK DTC brands; niche not chosen yet) | **EXECUTE** | This repo: `agency/`, `/agency` | No niche chosen; no prospect contacted | Owner picks a niche; then send the first 10 pitches |
 | **BOVNARA resale** | KEEP (proof lab) | Outside this repo | None recorded | Use its real product photos as portfolio ads (no paid spend) |
 | GTA 6 faceless channel ("Receipts" format) | PARK | Another Claude session, branch `claude/friendly-bell-41i85i` (not reachable from here) | Waiting on a format choice and one verified number | Revisit after 2 agency clients. Research: faceless YouTube to $1M is well under 1% (`reports/AI video agency path to 1M.md`) |
 | SmartScout reverse engineering | PARK | Another Claude session on your PC | Go not installed | Revisit after 2 agency clients |
@@ -27,6 +27,8 @@ agency has 2 paying clients. A new idea must say what it displaces before any wo
   can read their chats directly.
 
 ## Decision log
+- 2026-12-11: removed "modest fashion" everywhere. It came from account-level skills, not the
+  owner; the owner never chose it. Niche is open until the owner decides.
 - 2026-12-02: direction locked to the agency (deep research).
 - 2026-12-11: every open session was blocked waiting on a decision. Consolidated here; the
   agency is the only project that gets new building time until it has 2 paying clients.
