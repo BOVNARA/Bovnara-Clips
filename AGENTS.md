@@ -13,7 +13,7 @@ This pipeline powers a creative testing service for UK DTC brands. Start with
 Real prospects and client data live only in git-ignored `agency/private/`.
 
 ## Read first, every session
-1. This file.
+1. This file, then `docs/ventures.md` (every avenue, its state and its one blocker).
 2. `knowledge/learnings.md`: what has worked and failed before. Apply it.
 3. The project's own files in `projects/<slug>/`, if continuing one.
 
